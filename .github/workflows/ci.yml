@@ -58,6 +58,15 @@ jobs:
       - name: Unit tests
         run: cd mcp && npm test
 
+      # The "what a real response looks like" examples in the root README, the
+      # plugin README and docs/examples: the plugin CLI is rerun on a committed
+      # test session and the MCP server just built answers one aieds_estimate
+      # call. Fails if any committed example differs from what they print now,
+      # or if the sample record does not validate against the schema (with the
+      # ajv this job just installed). No figure in them is typed by hand.
+      - name: README examples match the CLI and the MCP server
+        run: node scripts/gen-readme-examples.mjs --check
+
   lib:
     name: Build + test reference library
     runs-on: ubuntu-latest

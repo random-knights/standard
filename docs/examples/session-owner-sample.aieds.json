@@ -1,0 +1,42 @@
+{
+  "id": "aieds:claude:session:c8203c37f64cbcec9e33f3b86e071581",
+  "subject": {
+    "kind": "agent",
+    "name": "Claude Code"
+  },
+  "scope": "inference",
+  "window": "PT1S",
+  "compute": {
+    "tokens": 3526500
+  },
+  "energyKWh": 0.620658,
+  "gCO2e": 266.262282,
+  "gridIntensity": {
+    "gCO2ePerKWh": 429,
+    "region": "global_average"
+  },
+  "confidence": "low",
+  "provenance": "class-estimated",
+  "methodologyVersion": "2.5.1",
+  "source": "aieds-cli 0.8.0",
+  "generatedAt": "2026-11-30T15:26:28.343Z",
+  "water": {
+    "waterL": 3.02881104,
+    "siteL": 0.22343688,
+    "gridL": 2.80537416,
+    "rangeL": {
+      "low": 1.09856466,
+      "high": 7.0134354000000005
+    },
+    "basis": "consumption",
+    "siteWueLPerKWh": 0.36,
+    "gridWaterLPerKWh": 4.52,
+    "gridBasis": "default",
+    "confidence": "low",
+    "comparison": {
+      "unit": "teaspoon",
+      "value": 605.762208
+    },
+    "factorsVersion": "2.5.1"
+  }
+}
