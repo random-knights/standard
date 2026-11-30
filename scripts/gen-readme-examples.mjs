@@ -142,7 +142,8 @@ function parseLine(line) {
   return spans;
 }
 
-const escapeXml = (s) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+const escapeXml = (s) =>
+  s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&apos;");
 
 // Picture chrome only (background, label color, frame). The receipt colors
 // are never set here: they come from the CLI's own escape codes.
