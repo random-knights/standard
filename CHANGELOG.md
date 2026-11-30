@@ -20,6 +20,10 @@ the commit history. Numbers in parentheses are pull requests.
 
 ### Added
 
+- Plugin: the Random Knights crown mark is the plugin's icon, at
+  `plugins/random-knights/.claude-plugin/icon.png` (the site's 512 by 512
+  icon, unchanged), so the Claude plugin directory has one to show. No code
+  or manifest change.
 - Plugin: `aieds receipt`, `aieds explain` and `aieds account` take `--json`
   and print one JSON object of unrounded numbers, with no color and no prose.
   `receipt --json` includes the session as a disclosure record that validates
