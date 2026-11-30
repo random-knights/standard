@@ -20,6 +20,15 @@ the commit history. Numbers in parentheses are pull requests.
 
 ### Added
 
+- Docs: real examples of what AiEDs prints, in the root README, the plugin
+  README and `docs/examples`: the receipt for a committed test session as
+  text, the same receipt as color pictures in the default and light themes, a
+  sample disclosure record (`session-owner-sample.aieds.json`) and one MCP
+  `aieds_estimate` call. `scripts/gen-readme-examples.mjs` writes them from
+  the plugin CLI and the MCP server, and CI fails if any of them drifts or the
+  record stops validating against the schema. The plugin README's
+  hand-typed receipt is replaced by the generated one. No figure, coefficient
+  or rounding rule changes.
 - Plugin: the Random Knights crown mark is the plugin's icon, at
   `plugins/random-knights/.claude-plugin/icon.png` (the site's 512 by 512
   icon, unchanged), so the Claude plugin directory has one to show. No code

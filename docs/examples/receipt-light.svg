@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="637" height="212" viewBox="0 0 637 212" role="img" aria-label="AiEDs energy receipt, light theme, a sample from a test session">
+  <title>AiEDs energy receipt, light theme, a sample from a test session</title>
+  <rect x="0.5" y="0.5" width="636" height="211" rx="6" fill="#ffffff" stroke="#d0d7de"/>
+  <g font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="14" fill="#24292f" xml:space="preserve">
+    <text x="16" y="30"><tspan fill="#723848" font-weight="bold">A</tspan><tspan fill="#87374d" font-weight="bold">i</tspan><tspan fill="#9d3551" font-weight="bold">E</tspan><tspan fill="#9d3551" font-weight="bold">D</tspan><tspan fill="#b23456" font-weight="bold">s</tspan> energy receipt</text>
+    <text x="16" y="50">                               <tspan fill="#723848">energy</tspan>  <tspan fill="#87374d">carbon</tspan>      <tspan fill="#9d3551">water</tspan>   <tspan fill="#b23456">tree-time</tspan></text>
+    <text x="16" y="70">this response                  <tspan fill="#723848" font-weight="bold">~50 Wh</tspan>  <tspan fill="#87374d" font-weight="bold">~20 g CO2e</tspan>  <tspan fill="#9d3551" font-weight="bold">~0.2 L</tspan>  <tspan fill="#b23456" font-weight="bold">~8 h</tspan></text>
+    <text x="16" y="90">this session                   <tspan fill="#723848" font-weight="bold">~60 Wh</tspan>  <tspan fill="#87374d" font-weight="bold">~30 g CO2e</tspan>  <tspan fill="#9d3551" font-weight="bold">~0.3 L</tspan>  <tspan fill="#b23456" font-weight="bold">~10 h</tspan></text>
+    <text x="16" y="110">your account on this computer  <tspan fill="#723848" font-weight="bold">~60 Wh</tspan>  <tspan fill="#87374d" font-weight="bold">~30 g CO2e</tspan>  <tspan fill="#9d3551" font-weight="bold">~0.3 L</tspan>  <tspan fill="#b23456" font-weight="bold">~10 h</tspan></text>
+    <text x="16" y="150">Your account so far is <tspan fill="#723848" font-weight="bold">about 5 phone charges</tspan>, or <tspan fill="#87374d" font-weight="bold">about 200 m of driving</tspan>.</text>
+    <text x="16" y="190">A guess, not a measurement. Cached text counted as free.</text>
+  </g>
+</svg>
