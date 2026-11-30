@@ -136,5 +136,31 @@ Request (`tools/call` arguments):
 Response:
 
 ```json
-{"missing":"build mcp/ and rerun this script"}
+{
+  "energyKWh": 0.7,
+  "gCO2e": 193.2,
+  "confidence": "med",
+  "methodologyVersion": "2.5.1",
+  "gridIntensity": {
+    "gCO2ePerKWh": 276,
+    "region": "EU27"
+  },
+  "notes": [],
+  "water": {
+    "waterMl": {
+      "low": 1238.9999999999998,
+      "default": 3416,
+      "high": 7910
+    },
+    "teaspoons": {
+      "low": 247.79999999999995,
+      "default": 683.2,
+      "high": 1582
+    },
+    "basis": "US avg",
+    "confidence": "low",
+    "line": "Water: about 3.4 L (1.2 to 7.9 L). Modeled estimate.",
+    "requiredCopy": "Water is a modeled estimate."
+  }
+}
 ```

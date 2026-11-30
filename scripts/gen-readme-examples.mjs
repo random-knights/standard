@@ -166,19 +166,28 @@ export function receiptSvg(colored, theme, title) {
     `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}" viewBox="0 0 ${width} ${height}" role="img" aria-label="${escapeXml(title)}">`,
     `  <title>${escapeXml(title)}</title>`,
     `  <rect x="0.5" y="0.5" width="${width - 1}" height="${height - 1}" rx="6" fill="${c.background}" stroke="${c.frame}"/>`,
-    `  <g font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="${FONT_SIZE}" fill="${c.text}" xml:space="preserve">`,
+    `  <g font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="${FONT_SIZE}" fill="${c.text}">`,
   ];
   lines.forEach((line, i) => {
-    const spans = parseLine(line);
-    if (spans.length === 0) return;
+    // Every word is placed at its own column, because a browser drawing an
+    // SVG as an image collapses runs of spaces, and the receipt's columns
+    // are made of spaces.
+    const words = [];
+    let col = 0;
+    for (const s of parseLine(line)) {
+      for (const m of s.text.matchAll(/\S+/g)) words.push({ ...s, text: m[0], col: col + m.index });
+      col += s.text.length;
+    }
+    if (words.length === 0) return;
     const y = PAD + (i + 1) * LINE_HEIGHT - 6;
-    const body = spans
-      .map((s) => {
-        const attrs = `${s.color ? ` fill="${s.color}"` : ""}${s.bold ? ' font-weight="bold"' : ""}`;
-        return attrs ? `<tspan${attrs}>${escapeXml(s.text)}</tspan>` : escapeXml(s.text);
+    const body = words
+      .map((w) => {
+        const x = Math.round((PAD + w.col * CHAR_WIDTH) * 10) / 10;
+        const attrs = `${w.color ? ` fill="${w.color}"` : ""}${w.bold ? ' font-weight="bold"' : ""}`;
+        return `<tspan x="${x}"${attrs}>${escapeXml(w.text)}</tspan>`;
       })
       .join("");
-    out.push(`    <text x="${PAD}" y="${y}">${body}</text>`);
+    out.push(`    <text y="${y}">${body}</text>`);
   });
   out.push("  </g>", "</svg>", "");
   return out.join("\n");
