@@ -446,8 +446,8 @@ published because it is what this project offsets against.
 </details>
 
 <sub>
-<a href="https://standard.randomknights.ai/aieds/v2/methodology.md">AiEDs Methodology v2.2.0</a>
-by <a href="https://standard.randomknights.ai">Random Knights, LLC</a> (ORCID 0009-0006-5066-1693),
+<a href="https://standard.rand0m.ai/aieds/v2/methodology.md">AiEDs Methodology v2.2.0</a>
+by <a href="https://standard.rand0m.ai">Random Knights, LLC</a> (ORCID 0009-0006-5066-1693),
 <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>
 · `claude` coefficients are <code>class-estimated</code>, the second-weakest provenance tier
 · grid 429 gCO₂e/kWh pinned
