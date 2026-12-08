@@ -797,7 +797,7 @@ function countedLine(c) {
 
 const WATER_SOURCE =
   "LBNL-2001637 (Shehabi et al. 2024); the range ends cite Microsoft FY25, Siddik et al. 2021 and Li et al. 2025";
-const FULL_TEXT_URL = "https://standard.rand0m.ai";
+const FULL_TEXT_URL = "https://standard.randomknights.ai";
 
 /**
  * The response formulas with the constants' values in place of their names, so

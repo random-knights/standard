@@ -131,5 +131,5 @@ test("no standard row is missing a field a consumer renders", () => {
       );
     }
   }
-  assert.equal(committed.source, "https://standard.rand0m.ai/versions.json");
+  assert.equal(committed.source, "https://standard.randomknights.ai/versions.json");
 });

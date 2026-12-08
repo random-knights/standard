@@ -241,7 +241,7 @@ jobs:
               gh pr create --repo "random-knights/$repo" \
                 --head "$BRANCH" \
                 --title "chore(readme): sync the generated README blocks" \
-                --body "This regenerates the generated blocks in $readme: the STANDARD version table from the versions published at https://standard.rand0m.ai/versions.json, and the AiEDs disclosure block from the blocks published in random-knights/.github. Both are generated, neither was hand-edited, and a guard fails a README where one has drifted. The bot does not merge; review and merge when you are happy."
+                --body "This regenerates the generated blocks in $readme: the STANDARD version table from the versions published at https://standard.randomknights.ai/versions.json, and the AiEDs disclosure block from the blocks published in random-knights/.github. Both are generated, neither was hand-edited, and a guard fails a README where one has drifted. The bot does not merge; review and merge when you are happy."
             fi
           )
 

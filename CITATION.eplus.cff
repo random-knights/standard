@@ -15,7 +15,7 @@ license:
   - CC-BY-4.0
   - Apache-2.0
 repository-code: https://github.com/random-knights/standard
-url: https://standard.rand0m.ai/eplus/v1/methodology.md
+url: https://standard.randomknights.ai/eplus/v1/methodology.md
 abstract: >-
   A 0 to 100 planetary health index built from nine environmental domains:
   weights, normalizers, the coverage-normalized region mean, the
@@ -41,4 +41,4 @@ authors:
     website: https://randomknights.xyz
 contact:
   - name: "Random Knights, LLC"
-    email: knights@rand0m.ai
+    email: support@randomknights.ai

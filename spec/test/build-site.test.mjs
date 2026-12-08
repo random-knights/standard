@@ -1,4 +1,4 @@
-// Gate: the standard.rand0m.ai build derives its artifact paths from the
+// Gate: the standard.randomknights.ai build derives its artifact paths from the
 // schema's own $id and ships the artifacts byte-identical to their spec/
 // sources.
 import assert from "node:assert/strict";
@@ -20,7 +20,7 @@ const schema = JSON.parse(
 const files = expectedFiles();
 
 test("the AiEDs artifact directory matches the schema's own $id", () => {
-  // The $id is https://standard.rand0m.ai/<dir>/aieds.schema.json. The build
+  // The $id is https://standard.randomknights.ai/<dir>/aieds.schema.json. The build
   // must serve the schema at exactly that path relative to the site root, or
   // the identifier and the deployed location silently disagree.
   const url = new URL(schema.$id);
@@ -78,7 +78,7 @@ test("the index page lists E+ at the version and status its own text declares", 
   const status = source.match(/\*\*Status:\*\*\s*([^\n]+)/)[1].trim();
 
   assert.match(html, /E\+ Earth \+ Ai Impact Standard/);
-  assert.match(html, /standard\.rand0m\.ai\/eplus\/v1\/methodology\.md/);
+  assert.match(html, /standard\.randomknights\.ai\/eplus\/v1\/methodology\.md/);
   assert.ok(html.includes(`methodology ${version}`), `index must show E+ ${version}`);
   assert.ok(html.includes(status), `index must carry the E+ status line: ${status}`);
 
@@ -121,7 +121,7 @@ test("the index page links Earth+ to its live home, never the 404 /eplus/ addres
 
 test("the index page declares a canonical URL and a theme color matching its background", () => {
   const html = files.get("index.html").toString("utf8");
-  assert.match(html, /<link rel="canonical" href="https:\/\/standard\.rand0m\.ai\/">/);
+  assert.match(html, /<link rel="canonical" href="https:\/\/standard\.randomknights\.ai\/">/);
   const theme = html.match(/<meta name="theme-color" content="(#[0-9a-f]{6})">/);
   assert.ok(theme, "missing theme-color meta");
   assert.ok(
@@ -136,7 +136,7 @@ test("sitemap.xml lists only public pages that the build really serves, and robo
   assert.ok(
     locs.some((l) => {
       const u = new URL(l);
-      return u.origin === "https://standard.rand0m.ai" && u.pathname === "/";
+      return u.origin === "https://standard.randomknights.ai" && u.pathname === "/";
     }),
     "the home page is listed",
   );
@@ -144,14 +144,14 @@ test("sitemap.xml lists only public pages that the build really serves, and robo
   const served = new Set([...files.keys()].map((k) => k.replaceAll("\\", "/")));
   for (const loc of locs) {
     const url = new URL(loc);
-    assert.equal(url.origin, "https://standard.rand0m.ai");
+    assert.equal(url.origin, "https://standard.randomknights.ai");
     const path = url.pathname === "/" ? "index.html" : url.pathname.slice(1);
     assert.ok(served.has(path), `sitemap lists ${loc} but the build does not serve ${path}`);
   }
   assert.ok(!locs.some((l) => l.includes("/k13/")), "the retired notice is not a destination");
   assert.deepEqual([...sitemap].filter((c) => c.charCodeAt(0) > 127), []);
   const robots = files.get("robots.txt").toString("utf8");
-  assert.match(robots, /^Sitemap: https:\/\/standard\.rand0m\.ai\/sitemap\.xml$/m);
+  assert.match(robots, /^Sitemap: https:\/\/standard\.randomknights\.ai\/sitemap\.xml$/m);
   assert.ok(!/^Disallow:\s*\/\s*$/m.test(robots), "production must stay crawlable");
 });
 
@@ -188,7 +188,7 @@ test("build output is ASCII; family marks are numeric entities, not literals", (
 test("one brand name, and its brand character is U+1D1A", () => {
   // Owner decision 2026-09-23: one name per property, on the title, the
   // visible h1 and the installable manifest. Before this the three read
-  // standard.rand0m.ai, which is the host, not a name.
+  // standard.randomknights.ai, which is the host, not a name.
   const html = files.get("index.html").toString("utf8");
   assert.ok(html.includes(`<title>${PROPERTY_NAME_HTML}</title>`));
   assert.ok(html.includes(`<h1>${PROPERTY_NAME_HTML}</h1>`));

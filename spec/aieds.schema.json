@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://standard.rand0m.ai/aieds/v2/aieds.schema.json",
+  "$id": "https://standard.randomknights.ai/aieds/v2/aieds.schema.json",
   "title": "AiEDs Disclosure Record",
   "description": "AI Energy Disclosure Standard 2.0.0 - a single disclosure record for an AI subject's modeled energy consumption and carbon footprint. AiEDs scope is device, usage, inference, or training. It is a per-subject disclosure and is NOT a planetary or Earth-system health score, which is a different kind of claim with different inputs.",
   "type": "object",

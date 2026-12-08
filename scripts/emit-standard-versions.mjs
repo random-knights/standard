@@ -10,7 +10,7 @@
 //
 // So there is now ONE machine-readable statement of what each standard's
 // current version is, derived from the document that defines it, served at
-// https://standard.rand0m.ai/versions.json, and gated by
+// https://standard.randomknights.ai/versions.json, and gated by
 // spec/test/standard-versions.test.mjs so the committed file cannot disagree
 // with the documents it is derived from.
 //
@@ -77,7 +77,7 @@ export function buildVersions() {
       "re-derives this file and fails if the committed bytes differ. To move " +
       "a version, move it in the document that defines it and regenerate.",
     schemaVersion: 1,
-    source: "https://standard.rand0m.ai/versions.json",
+    source: "https://standard.randomknights.ai/versions.json",
     standards: [
       {
         id: "eplus",

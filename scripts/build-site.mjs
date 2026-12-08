@@ -1,9 +1,9 @@
-// Builds the static site for standard.rand0m.ai: a thin machine-artifact
+// Builds the static site for standard.randomknights.ai: a thin machine-artifact
 // index, plus the artifact tree itself at the exact paths the schema's own
 // $id promises.
 //
 // ARCHITECTURE (owner decision, encoded here, not revisited):
-//   standard.rand0m.ai   MACHINE artifacts at versioned, permanent paths.
+//   standard.randomknights.ai   MACHINE artifacts at versioned, permanent paths.
 //                         Schemas, tables, the standards' text. Things
 //                         pin to these URLs, so nothing here ever moves.
 //   randomknights.xyz     HUMAN home. Spec pages, demos, get-started.
@@ -14,7 +14,7 @@
 // PATH DERIVATION. The schema's own "$id" is the single source of truth for
 // where AiEDs artifacts live. This script parses it rather than hardcoding a
 // second copy of the path, so the two cannot drift apart:
-//   https://standard.rand0m.ai/aieds/v2/aieds.schema.json
+//   https://standard.randomknights.ai/aieds/v2/aieds.schema.json
 //                              ^^^^^^^^ this segment is derived, not typed
 //
 // Deliberately dependency-free (node:fs + node:path only), matching the
@@ -79,7 +79,7 @@ if (methodologyVersion !== factors.methodologyVersion) {
 }
 
 const aiedsDir = artifactDirFromId(schema.$id); // "aieds/v2"
-const HOST = "https://standard.rand0m.ai";
+const HOST = "https://standard.randomknights.ai";
 
 // ONE BRAND NAME PER PROPERTY. The bracketed form was REPLACED on
 // 2026-09-23: Google brand verification rejected the bracketed letters, so
@@ -495,7 +495,7 @@ export function expectedFiles() {
     // Served at the site ROOT, not under a versioned standard directory, on
     // purpose: it is the one artifact that answers "what version is each
     // standard right now" across all three, so it cannot live inside any one
-    // of them. Consumers pin to https://standard.rand0m.ai/versions.json.
+    // of them. Consumers pin to https://standard.randomknights.ai/versions.json.
     [
       "versions.json",
       readFileSync(join(repoRoot, "spec", "v2", "standard-versions.json")),
@@ -527,7 +527,7 @@ const invokedDirectly =
   process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url);
 if (invokedDirectly) {
   writeSite();
-  console.log(`standard.rand0m.ai site rendered to ${outputRoot}`);
+  console.log(`standard.randomknights.ai site rendered to ${outputRoot}`);
   console.log(`AiEDs artifacts served from /${aiedsDir}/`);
   console.log(
     `E+ methodology ${EPLUS.version} at /${EPLUS.dir}/ (${EPLUS.status || "no status line"})`,

@@ -55,6 +55,13 @@ the commit history. Numbers in parentheses are pull requests.
 
 ### Changed
 
+- The artifact host moves to `standard.randomknights.ai`. The schema's
+  `$id`, the site build, the published-version check, `versions.json`, the
+  npm package and plugin homepages, the MCP Registry `websiteUrl` and the
+  CITATION files now name it, and the CITATION contact is
+  `support@randomknights.ai`. The artifact paths do not change. The old host,
+  `standard.rand0m.ai`, serves the same files until that domain lapses in
+  November 2027. Staging keeps `stg.standard.rand0m.ai` for now.
 - npm: `@randomknights/aieds` moves to 2.5.2 to ship plugin 0.8.0 (the
   receipt title, column names, aligned columns and terminal color, including
   the maroon ramp for light terminals) and `--json`. The methodology stays

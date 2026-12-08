@@ -58,7 +58,7 @@ Schema-only changes (documentation, stricter patterns) can be merged by any main
 ## Releasing
 
 Two things are released from this repository: the npm packages and the
-standard.rand0m.ai site. Merging to `main` deploys only the staging site;
+standard.randomknights.ai site. Merging to `main` deploys only the staging site;
 npm packages and the production site are released separately.
 
 ### npm packages
@@ -125,7 +125,7 @@ was wrong.
 
 Publishing is owner-only.
 
-### The standard.rand0m.ai site
+### The standard.randomknights.ai site
 
 The machine-artifact host is Firebase Hosting (project `randomknights-xyz`,
 hosting target `standard`, site `standard-rand0m-ai`; `firebase.json` and
@@ -168,7 +168,7 @@ publishing is still an owner act.
 
 | Surface | What it is | How it is fixed |
 |---------|------------|-----------------|
-| site | `standard.rand0m.ai`, the canonical text and factor tables | `npm run publish:site` |
+| site | `standard.randomknights.ai`, the canonical text and factor tables | `npm run publish:site` |
 | npm | what `npm i @randomknights/...` installs | owner; see `.github/workflows/npm-publish.yml` |
 | releases | the citable tag per ratified version, for each standard | owner; annotated tag, per the scheme below and the tagging note in `spec/methodology.md` |
 
@@ -229,9 +229,9 @@ the repo, and left `aieds-factors.json` and `methodology.md` at 404.
 Verify after deploying. Both hashes must be equal:
 
 ```
-curl -s https://standard.rand0m.ai/aieds/v2/aieds.schema.json | sha256sum
+curl -s https://standard.randomknights.ai/aieds/v2/aieds.schema.json | sha256sum
 git show main:spec/aieds.schema.json | sha256sum
-curl -sI https://standard.rand0m.ai/aieds/v2/aieds-factors.json | head -1
+curl -sI https://standard.randomknights.ai/aieds/v2/aieds-factors.json | head -1
 ```
 
 ## Keyless rule

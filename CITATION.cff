@@ -14,7 +14,7 @@ license:
   - CC-BY-4.0
   - Apache-2.0
 repository-code: https://github.com/random-knights/standard
-url: https://standard.rand0m.ai
+url: https://standard.randomknights.ai
 abstract: >-
   An open schema and toolset for self-attested energy and carbon footprint
   disclosures for AI models, agents, and apps. Energy is modeled first from
@@ -34,7 +34,7 @@ authors:
     website: https://randomknights.xyz
 contact:
   - name: "Random Knights, LLC"
-    email: knights@rand0m.ai
+    email: support@randomknights.ai
 # E+ - Earth + Ai Impact Standard lives in this same repository
 # (eplus/v1/methodology.md) and has its own citation file, CITATION.eplus.cff.
 # A CFF file describes one work, so the two standards are not folded into one

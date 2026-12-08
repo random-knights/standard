@@ -18,7 +18,7 @@ body:
         - The aieds command or the npm package
         - The Claude Code or Codex plugin
         - The MCP server
-        - The website (standard.rand0m.ai)
+        - The website (standard.randomknights.ai)
         - Something else
     validations:
       required: true

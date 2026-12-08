@@ -26,7 +26,7 @@ npm packages built from this repository:
 
 Attribution for the CC BY 4.0 material: "Random Knights, LLC", the title of the
 standard and its version, and a link to https://github.com/random-knights/standard
-or https://standard.rand0m.ai. The CITATION files give the preferred citation.
+or https://standard.randomknights.ai. The CITATION files give the preferred citation.
 
 Third-party material: none is bundled in this repository or in the packages.
 Dependencies are installed from the npm registry under their own licenses and
