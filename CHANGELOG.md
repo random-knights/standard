@@ -55,6 +55,8 @@ the commit history. Numbers in parentheses are pull requests.
 
 ### Changed
 
+- The CITATION contact moves from `knights@rand0m.ai` to
+  `support@randomknights.ai`, because rand0m.ai lapses in November 2027.
 - npm: `@randomknights/aieds` moves to 2.5.2 to ship plugin 0.8.0 (the
   receipt title, column names, aligned columns and terminal color, including
   the maroon ramp for light terminals) and `--json`. The methodology stays
