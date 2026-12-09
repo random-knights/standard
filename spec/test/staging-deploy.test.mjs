@@ -122,7 +122,7 @@ test("the deploy proves the bytes it uploaded, not the config it used", () => {
 });
 
 test("the deploy proves the gate is closed on both staging hosts", () => {
-  assert.match(staging, /STAGING_CUSTOM_URL: https:\/\/stg\.standard\.rand0m\.ai/);
+  assert.match(staging, /STAGING_CUSTOM_URL: https:\/\/stg\.standard\.randomknights\.ai/);
   assert.match(staging, /rk-staging-gate-sign-in/);
   assert.match(staging, /served the site itself to an unauthenticated request/);
 });

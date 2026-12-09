@@ -1,6 +1,6 @@
 # @randomknights/aieds-mcp
 
-An MCP server for the [AI Energy Disclosure Standard (AiEDs)](https://standard.rand0m.ai), methodology 2.5.1. It gives an agent three tools over stdio. It needs no key and makes no network call.
+An MCP server for the [AI Energy Disclosure Standard (AiEDs)](https://standard.randomknights.ai), methodology 2.5.1. It gives an agent three tools over stdio. It needs no key and makes no network call.
 
 The package version is the methodology version it implements. The coefficients are the published AiEDs factor table, shipped inside the package, not a second copy.
 
@@ -41,7 +41,7 @@ It is not a receipt source. An MCP server never sees the host conversation's tok
 
 ## Links
 
-- Methodology and schema: https://standard.rand0m.ai
+- Methodology and schema: https://standard.randomknights.ai
 - Source: https://github.com/random-knights/standard/tree/main/mcp
 - Report a vulnerability: https://github.com/random-knights/standard/security
 

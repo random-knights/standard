@@ -2,7 +2,7 @@
 // ratified actually reachable on every surface a consumer uses?
 //
 // THREE SURFACES, because a standard is not published until all three agree:
-//   site      standard.rand0m.ai        the canonical text and factor tables
+//   site      standard.randomknights.ai        the canonical text and factor tables
 //   npm       @randomknights/*          what `npm i` installs
 //   releases  GitHub tags/releases      the citable artifact per version
 //
@@ -60,7 +60,7 @@
 // Usage:
 //   node scripts/check-published-site.mjs
 //   node scripts/check-published-site.mjs --json
-//   node scripts/check-published-site.mjs --base https://stg.standard.rand0m.ai
+//   node scripts/check-published-site.mjs --base https://stg.standard.randomknights.ai
 //
 // Exit 0 nothing published is behind. Exit 1 something is. Exit 2 the site
 // could not be read at all (network, DNS, outage) - distinct on purpose, so a
@@ -75,7 +75,7 @@ const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const args = process.argv.slice(2);
 const asJson = args.includes("--json");
 const baseIndex = args.indexOf("--base");
-const BASE = baseIndex !== -1 ? args[baseIndex + 1] : "https://standard.rand0m.ai";
+const BASE = baseIndex !== -1 ? args[baseIndex + 1] : "https://standard.randomknights.ai";
 
 const repo = JSON.parse(
   readFileSync(join(root, "spec/v2/standard-versions.json"), "utf8"),

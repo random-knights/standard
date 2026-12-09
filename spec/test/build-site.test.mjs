@@ -1,4 +1,4 @@
-// Gate: the standard.rand0m.ai build derives its artifact paths from the
+// Gate: the standard.randomknights.ai build derives its artifact paths from the
 // schema's own $id and ships the artifacts byte-identical to their spec/
 // sources.
 import assert from "node:assert/strict";
@@ -62,7 +62,10 @@ test("the index page lists AiEDs as live", () => {
 
   // AiEDs: real links, real license tags, a pointer to read on xyz.
   assert.match(html, /AI Energy Disclosure Standard/);
-  assert.match(html, new RegExp(schema.$id.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")));
+  // Linked on the current host at the path its $id names. The $id keeps the
+  // host it was published under, so v2 validators are not broken.
+  const schemaHref = "https://standard.randomknights.ai" + new URL(schema.$id).pathname;
+  assert.match(html, new RegExp(schemaHref.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")));
   assert.match(html, /Apache 2\.0/);
   assert.match(html, /randomknights\.xyz\/aieds\//);
 });
@@ -78,7 +81,7 @@ test("the index page lists E+ at the version and status its own text declares", 
   const status = source.match(/\*\*Status:\*\*\s*([^\n]+)/)[1].trim();
 
   assert.match(html, /E\+ Earth \+ Ai Impact Standard/);
-  assert.match(html, /standard\.rand0m\.ai\/eplus\/v1\/methodology\.md/);
+  assert.match(html, /standard\.randomknights\.ai\/eplus\/v1\/methodology\.md/);
   assert.ok(html.includes(`methodology ${version}`), `index must show E+ ${version}`);
   assert.ok(html.includes(status), `index must carry the E+ status line: ${status}`);
 
@@ -121,7 +124,7 @@ test("the index page links Earth+ to its live home, never the 404 /eplus/ addres
 
 test("the index page declares a canonical URL and a theme color matching its background", () => {
   const html = files.get("index.html").toString("utf8");
-  assert.match(html, /<link rel="canonical" href="https:\/\/standard\.rand0m\.ai\/">/);
+  assert.match(html, /<link rel="canonical" href="https:\/\/standard\.randomknights\.ai\/">/);
   const theme = html.match(/<meta name="theme-color" content="(#[0-9a-f]{6})">/);
   assert.ok(theme, "missing theme-color meta");
   assert.ok(
@@ -136,7 +139,7 @@ test("sitemap.xml lists only public pages that the build really serves, and robo
   assert.ok(
     locs.some((l) => {
       const u = new URL(l);
-      return u.origin === "https://standard.rand0m.ai" && u.pathname === "/";
+      return u.origin === "https://standard.randomknights.ai" && u.pathname === "/";
     }),
     "the home page is listed",
   );
@@ -144,14 +147,14 @@ test("sitemap.xml lists only public pages that the build really serves, and robo
   const served = new Set([...files.keys()].map((k) => k.replaceAll("\\", "/")));
   for (const loc of locs) {
     const url = new URL(loc);
-    assert.equal(url.origin, "https://standard.rand0m.ai");
+    assert.equal(url.origin, "https://standard.randomknights.ai");
     const path = url.pathname === "/" ? "index.html" : url.pathname.slice(1);
     assert.ok(served.has(path), `sitemap lists ${loc} but the build does not serve ${path}`);
   }
   assert.ok(!locs.some((l) => l.includes("/k13/")), "the retired notice is not a destination");
   assert.deepEqual([...sitemap].filter((c) => c.charCodeAt(0) > 127), []);
   const robots = files.get("robots.txt").toString("utf8");
-  assert.match(robots, /^Sitemap: https:\/\/standard\.rand0m\.ai\/sitemap\.xml$/m);
+  assert.match(robots, /^Sitemap: https:\/\/standard\.randomknights\.ai\/sitemap\.xml$/m);
   assert.ok(!/^Disallow:\s*\/\s*$/m.test(robots), "production must stay crawlable");
 });
 

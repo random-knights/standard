@@ -12,7 +12,7 @@ It carries three things, each built from its one canonical file in
 | The published coefficient tables every AiEDs surface reads | `@randomknights/aieds/factors.json` | `spec/v2/aieds-factors.json` |
 
 The normative text is the methodology at
-<https://standard.rand0m.ai>. This package implements it; it does not
+<https://standard.randomknights.ai>. This package implements it; it does not
 replace it.
 
 ## Install
@@ -109,6 +109,6 @@ Two licenses, see `NOTICE`:
   Apache 2.0, in `LICENSE`.
 - The coefficient tables (`spec/v2/aieds-factors.json`): CC BY 4.0, in
   `LICENSE-DOCS`. Attribute "Random Knights, LLC, AiEDs" with the version and
-  a link to <https://standard.rand0m.ai>.
+  a link to <https://standard.randomknights.ai>.
 
 SPDX: `Apache-2.0 AND CC-BY-4.0`.

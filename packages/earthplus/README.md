@@ -16,7 +16,7 @@ The rule that holds it together: anyone holding only the published
 liveness claim it makes. This package is the tool that does that
 recomputation.
 
-The normative text is the methodology at <https://standard.rand0m.ai>. This
+The normative text is the methodology at <https://standard.randomknights.ai>. This
 package implements its conformance test (section 7); it does not replace it.
 
 It carries three things, each built from its one canonical file in
@@ -123,6 +123,6 @@ Two licenses, see `NOTICE`:
 - The checker code (`dist/`): Apache 2.0, in `LICENSE`.
 - The methodology text (`methodology.md`): CC BY 4.0, in `LICENSE-DOCS`.
   Attribute "Random Knights, LLC, E+ Earth + Ai Impact Standard" with the
-  version and a link to <https://standard.rand0m.ai>.
+  version and a link to <https://standard.randomknights.ai>.
 
 SPDX: `Apache-2.0 AND CC-BY-4.0`.

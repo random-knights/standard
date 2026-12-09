@@ -22,7 +22,7 @@
     &#183;
     <a href="eplus/v1/methodology.md">E+</a>
     &#183;
-    <a href="https://standard.rand0m.ai">Artifacts</a>
+    <a href="https://standard.randomknights.ai">Artifacts</a>
     &#183;
     <a href="https://github.com/random-knights/standard/issues">Report Bug</a>
     &#183;
@@ -63,8 +63,8 @@ without asking. E+ 1.2.0 was ratified on 2026-09-22, its wording-only patch 1.2.
 
 | Standard                                  | Version                   | License                                              | Canonical text                                                          | Read it                                                                                                        |
 | ----------------------------------------- | ------------------------- | ---------------------------------------------------- | ----------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------- |
-| **AiEDs - AI Energy Disclosure Standard** | methodology 2.5.1         | CC BY 4.0 prose and data, Apache 2.0 code and schema | [spec/methodology.md](spec/methodology.md) with `spec/`, `lib/`, `mcp/` | [standard.rand0m.ai](https://standard.rand0m.ai)                                                               |
-| **E+ - Earth + Ai Impact Standard**       | 1.2.1, ratified           | CC BY 4.0 prose, Apache 2.0 conformance checker      | [eplus/v1/methodology.md](eplus/v1/methodology.md)                      | [standard.rand0m.ai/eplus/v1/methodology.md](https://standard.rand0m.ai/eplus/v1/methodology.md)               |
+| **AiEDs - AI Energy Disclosure Standard** | methodology 2.5.1         | CC BY 4.0 prose and data, Apache 2.0 code and schema | [spec/methodology.md](spec/methodology.md) with `spec/`, `lib/`, `mcp/` | [standard.randomknights.ai](https://standard.randomknights.ai)                                                 |
+| **E+ - Earth + Ai Impact Standard**       | 1.2.1, ratified           | CC BY 4.0 prose, Apache 2.0 conformance checker      | [eplus/v1/methodology.md](eplus/v1/methodology.md)                      | [standard.randomknights.ai/eplus/v1/methodology.md](https://standard.randomknights.ai/eplus/v1/methodology.md) |
 
 <!-- E+ -->
 
@@ -261,8 +261,10 @@ const d = disclosureFromResponse({
 The schema is `spec/aieds.schema.json`, JSON Schema draft 2020-12, methodology
 2.2.0. The schema file itself changed in neither 2.1.0 nor 2.2.0.
 
-Its `$id` is `https://standard.rand0m.ai/aieds/v2/aieds.schema.json`, and the
-host serves the schema at that URL, byte-identical to `spec/aieds.schema.json`
+Its `$id` is `https://standard.rand0m.ai/aieds/v2/aieds.schema.json`. That
+identifier is published and stays as it is for every v2 schema; the next
+schema version, v3, takes `standard.randomknights.ai`. Both hosts serve the
+schema at `/aieds/v2/aieds.schema.json`, byte-identical to `spec/aieds.schema.json`
 (a test in `spec/` rebuilds the site tree and refuses a deploy where they
 differ). A JSON Schema `$id` is an identifier, not a locator: a schema loaded
 from a local file validates just as well, because nothing dereferences it.
@@ -528,7 +530,7 @@ energy first, so a citation without a version does not say which numbers were
 used.
 
 > Random Knights, LLC (2026). AiEDs - AI Energy Disclosure Standard,
-> version 2.2.0. CC BY 4.0. https://standard.rand0m.ai
+> version 2.2.0. CC BY 4.0. https://standard.randomknights.ai
 
 E+ 1.2.1 is ratified (1.2.0, 2026-09-22; 1.2.1 renames the standard and moves
 no rule). Cite the version you implemented:
