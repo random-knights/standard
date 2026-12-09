@@ -1428,8 +1428,13 @@ test("manifests: plugin.json, marketplace.json, hooks and skills are consistent"
   // passed through from the prompt.
   const show = readFileSync(join(pluginRoot, "skills", "aieds-account", "SKILL.md"), "utf8");
   assert.match(show, /\n!`node "\$\{CLAUDE_PLUGIN_ROOT\}\/scripts\/aieds\.mjs" account`\n$/);
+  // The reset skill asks first: loading it only shows the total, and the
+  // reset command is never run as the skill loads (no `!` before it).
   const reset = readFileSync(join(pluginRoot, "skills", "aieds-account-reset", "SKILL.md"), "utf8");
-  assert.match(reset, /\n!`node "\$\{CLAUDE_PLUGIN_ROOT\}\/scripts\/aieds\.mjs" account reset`\n$/);
+  assert.match(reset, /\n!`node "\$\{CLAUDE_PLUGIN_ROOT\}\/scripts\/aieds\.mjs" account`\n/);
+  assert.doesNotMatch(reset, /!`[^`]*account reset`/);
+  assert.match(reset, /\n   `node "\$\{CLAUDE_PLUGIN_ROOT\}\/scripts\/aieds\.mjs" account reset`\n/);
+  assert.match(reset, /Only if their answer is a clear yes/);
   assert.doesNotMatch(show + reset, /ARGUMENTS/);
 });
 

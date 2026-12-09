@@ -1,6 +1,6 @@
 ---
 name: aieds-account
-description: Show your AiEDs account total kept on this computer, with phone-charge and driving comparisons.
+description: Your running total on this computer, as phone charges and driving.
 disable-model-invocation: true
 allowed-tools: 'Bash(node "${CLAUDE_PLUGIN_ROOT}/scripts/aieds.mjs" *)'
 ---

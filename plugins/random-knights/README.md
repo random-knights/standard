@@ -54,6 +54,15 @@ methodology section 2.6.
 
 ## What is new
 
+Plugin 0.8.1:
+
+- **The reset asks first.** `/random-knights:aieds-account-reset` now shows
+  your account total and asks before it wipes it. Nothing is reset unless you
+  say yes. The `aieds account reset` command is unchanged.
+- **A clearer listing.** Shorter command descriptions that lead with what each
+  one shows, Random Knights named as the developer in the marketplace entry,
+  and the crown mark as the plugin icon. No receipt, figure or rounding change.
+
 Plugin 0.8.0:
 
 - **A receipt that is easier to read.** It now starts with a title line,
@@ -231,7 +240,7 @@ still the one on this computer; it is not combined across devices.
 | Command | What it does |
 | ------- | ------------ |
 | `/random-knights:aieds-account` (or `aieds account`) | Shows the total, its comparisons, how many sessions it counts and where the file is. |
-| `/random-knights:aieds-account-reset` (or `aieds account reset`) | Starts the total again from zero. A session still running counts only what it uses after the reset. |
+| `/random-knights:aieds-account-reset` (or `aieds account reset`) | Starts the total again from zero. The slash command shows the total and asks you first; the `aieds account reset` command resets straight away. A session still running counts only what it uses after the reset. |
 
 ### The water line
 
@@ -255,7 +264,7 @@ Two commands show more, on demand:
 | `/random-knights:aieds` | The receipt for this session so far, the same receipt. `/aieds` also works when no other command has that name. |
 | `/random-knights:aieds-explain` | The formulas, the constants and the source of every coefficient, read from the bundled library, then this session's receipt unrounded: both counts (cache reads charged and cache reads free), the water range, the full token counts and the three disclaimers. |
 | `/random-knights:aieds-account` | Your account total on this computer. |
-| `/random-knights:aieds-account-reset` | Starts your account total again from zero. |
+| `/random-knights:aieds-account-reset` | Shows your account total and asks before it starts it again from zero. |
 
 ## What is measured
 
