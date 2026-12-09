@@ -8,9 +8,15 @@
   "plugins": [
     {
       "name": "random-knights",
+      "displayName": "Random Knights AiEDs",
       "source": "./plugins/random-knights",
       "description": "AiEDs energy, carbon and tree-time receipt after every Claude Code or Codex response, computed locally from the session's token usage.",
+      "author": {
+        "name": "Random Knights",
+        "url": "https://standard.randomknights.ai"
+      },
       "homepage": "https://standard.randomknights.ai",
+      "repository": "https://github.com/random-knights/standard",
       "license": "Apache-2.0 AND CC-BY-4.0",
       "keywords": ["aieds", "energy", "carbon", "disclosure", "receipt"]
     }

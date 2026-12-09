@@ -1,6 +1,6 @@
 ---
 name: aieds-explain
-description: Explain how the AiEDs receipt is computed: the formulas, the constants, the source of every coefficient, and this session's receipt unrounded with the water range.
+description: How the receipt is computed: formulas, constants and sources.
 disable-model-invocation: true
 allowed-tools: 'Bash(node "${CLAUDE_PLUGIN_ROOT}/scripts/aieds.mjs" *)'
 ---

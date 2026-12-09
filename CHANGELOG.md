@@ -20,6 +20,14 @@ the commit history. Numbers in parentheses are pull requests.
 
 ### Added
 
+- Plugin 0.8.1: `/random-knights:aieds-account-reset` shows the account total
+  and asks before it resets it; it no longer resets as soon as it loads. The
+  `aieds account reset` command is unchanged. The marketplace entry now names
+  Random Knights as the author (with the display name and repository), so
+  plugin browsers that read only the entry stop showing an unknown developer.
+  `plugin.json` points `icon` at the crown mark. The four command descriptions
+  are shorter and lead with what each shows. No figure, coefficient or
+  rounding rule changes.
 - Docs: real examples of what AiEDs prints, in the root README, the plugin
   README and `docs/examples`: the receipt for a committed test session as
   text, the same receipt as color pictures in the default and light themes, a
