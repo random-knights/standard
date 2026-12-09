@@ -65,6 +65,8 @@ const EXPECTED = {
     "mcp/dist/estimate.js",
     "mcp/dist/factors.js",
     "mcp/dist/index.js",
+    "mcp/dist/receipt.js",
+    "mcp/dist/server.js",
     "mcp/dist/water.js",
     "package.json",
     "spec/aieds.schema.json",
@@ -178,9 +180,11 @@ try {
   if (init.serverInfo.version !== pkg.version) throw new Error("server reports " + init.serverInfo.version + ", package is " + pkg.version);
   send({ method: "notifications/initialized" });
   const names = (await call("tools/list", {})).tools.map((t) => t.name).sort().join(",");
-  if (names !== "aieds_disclose,aieds_estimate,aieds_factors") throw new Error("unexpected tools: " + names);
+  if (names !== "aieds_disclose,aieds_estimate,aieds_factors,aieds_receipt") throw new Error("unexpected tools: " + names);
   const est = await tool("aieds_estimate", { subject: { kind: "model", name: "smoke" }, compute: { gpuSeconds: 3600, hardware: "NVIDIA H100 SXM" } });
   if (!(est.energyKWh > 0) || est.confidence !== "med" || est.methodologyVersion !== pkg.version || !est.water) throw new Error("bad estimate");
+  const rec = await tool("aieds_receipt", { model: "gpt-4o", inputTokens: 1000, outputTokens: 250 });
+  if (!(rec.energyWh > 0) || rec.methodologyVersion !== pkg.version || !rec.receipt.startsWith("AiEDs energy receipt")) throw new Error("bad receipt");
   const fac = await tool("aieds_factors", {});
   if (fac.methodologyVersion !== pkg.version) throw new Error("factors report " + fac.methodologyVersion);
   const dis = await tool("aieds_disclose", { disclosure: {} });

@@ -1,0 +1,21 @@
+# The hosted AiEDs MCP server. `npm run check` bundles it without an account.
+# Deploying is a separate, owner-approved step: `npm run deploy` with the
+# Random Knights Cloudflare account signed in. The free plan is enough; past its
+# daily request cap it refuses requests instead of billing.
+name = "aieds-mcp"
+main = "src/worker.js"
+compatibility_date = "2026-12-01"
+workers_dev = true
+send_metrics = false
+
+# Nothing about a request is kept: no request logs, no traces.
+[observability]
+enabled = false
+
+# The shared server code reads the factor table with node:fs; the Worker serves
+# it from the bundle instead (src/fs-shim.js).
+[alias]
+"node:fs" = "./src/fs-shim.js"
+
+# The custom domain goes here once the owner says go, for example:
+# routes = [{ pattern = "mcp.randomknights.ai", custom_domain = true }]

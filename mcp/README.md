@@ -1,15 +1,18 @@
 # aieds-mcp
 
 MCP server for the [AI Energy Disclosure Standard (AiEDs) 2.5.1](../spec/methodology.md).
-Exposes three tools any agent or provider can wire in over stdio - keyless, no secrets, no network.
+Exposes four tools any agent or provider can wire in over stdio - keyless, no secrets, no network.
+A hosted build of the same server, for chat apps that take a remote MCP URL, is in [worker/](worker/).
 
-## What this server is not: a receipt source
+## What this server is not: an automatic receipt source
 
 An MCP server never sees the host conversation's token usage, so it cannot print
-a receipt for a Claude Code, Codex, Grok Build or Copilot CLI response. Those come
-from the `aieds` command and the plugin (see
+a receipt under every Claude Code, Codex, Grok Build or Copilot CLI response. Those
+come from the `aieds` command and the plugin (see
 [plugins/random-knights](../plugins/random-knights/README.md)), which read the
-counts the tool itself recorded. This server only computes an estimate when an
+counts the tool itself recorded. `aieds_receipt` gives the same per-model figure
+on ask, from the counts the assistant passes in; in a chat app those counts are
+the assistant's own estimate, and the receipt says so. This server only computes an estimate when an
 agent hands it compute metrics, and validates a disclosure. It sends nothing
 anywhere and has no sync; the optional account link belongs to `aieds connect`.
 
@@ -39,6 +42,20 @@ table as the plugin README, generated from `data/install-providers.json`):
 <!-- install-providers:end -->
 
 ## Tools
+
+### `aieds_receipt`
+
+One response's receipt, priced per model the way the plugin prices it
+(methodology 2.4 response surface, PUE, the pinned 429 gCO2e/kWh grid).
+
+```json
+{ "model": "gpt-4o", "inputTokens": 1000, "outputTokens": 250, "tokenSource": "estimated" }
+```
+
+Returns `energyWh`, `carbonGrams`, water, tree-time, the model's provenance and a
+ready `receipt` text. `tokenSource` defaults to `estimated`, which adds a line
+saying the counts are the assistant's own estimate. A model with no published
+figure gets the general class guess and a line saying so.
 
 ### `aieds_estimate`
 
@@ -84,6 +101,22 @@ Validates a disclosure object against `spec/aieds.schema.json` (JSON Schema draf
 Returns `{ conforms: bool, errors: [...], methodologyBadge: "AiEDs v2.5.1, med confidence" | null }`.
 
 AiEDs disclosures are **self-attested** - this tool checks schema conformance only. It does not re-derive or verify the energy math.
+
+## Hosted (Streamable HTTP)
+
+[worker/](worker/) runs the same tools on Cloudflare Workers at `/mcp`:
+stateless, no sign-in, nothing stored, 64 KB request cap. It has
+`aieds_receipt`, `aieds_estimate` and `aieds_factors`; `aieds_disclose` stays
+stdio only because Workers cannot compile the schema at run time.
+
+```sh
+cd mcp/worker
+npm install
+npm run check   # bundle only, no account needed
+npm run dev     # local server on http://localhost:8787/mcp
+```
+
+`npm run deploy` needs the owner's Cloudflare account and is never run from CI.
 
 ## Wiring (stdio)
 

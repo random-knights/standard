@@ -20,6 +20,19 @@ the commit history. Numbers in parentheses are pull requests.
 
 ### Added
 
+- MCP server: new `aieds_receipt` tool. Give it the model and the token counts
+  and it returns the same per-model receipt the plugin prints (energy, CO2e,
+  water, tree-time). The counts are marked as the assistant's own estimate
+  unless the caller says they were reported. `aieds_estimate` now points a
+  known model to `aieds_receipt`, since its token path is the coarse 2.3
+  fallback and reads about 10x higher than the per-model figure. No factor or
+  methodology change; the server code is split into `server.ts` so a second
+  entry can share it.
+- `mcp/worker`: a hosted build of the MCP server for Cloudflare Workers
+  (Streamable HTTP at `/mcp`, stateless, no sign-in, nothing stored). It has
+  `aieds_receipt`, `aieds_estimate` and `aieds_factors`; `aieds_disclose`
+  stays stdio only. CI bundles it with a dry run; nothing deploys from CI.
+
 - Plugin 0.8.1: `/random-knights:aieds-account-reset` shows the account total
   and asks before it resets it; it no longer resets as soon as it loads. The
   `aieds account reset` command is unchanged. The marketplace entry now names
