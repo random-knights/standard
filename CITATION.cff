@@ -34,7 +34,7 @@ authors:
     website: https://randomknights.xyz
 contact:
   - name: "Random Knights, LLC"
-    email: knights@rand0m.ai
+    email: support@randomknights.ai
 # E+ - Earth + Ai Impact Standard lives in this same repository
 # (eplus/v1/methodology.md) and has its own citation file, CITATION.eplus.cff.
 # A CFF file describes one work, so the two standards are not folded into one
