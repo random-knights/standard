@@ -31,7 +31,8 @@ the commit history. Numbers in parentheses are pull requests.
 - `mcp/worker`: a hosted build of the MCP server for Cloudflare Workers
   (Streamable HTTP at `/mcp`, stateless, no sign-in, nothing stored). It has
   `aieds_receipt`, `aieds_estimate` and `aieds_factors`; `aieds_disclose`
-  stays stdio only. CI bundles it with a dry run; nothing deploys from CI.
+  stays stdio only. CI bundles it with a dry run on Node 22 (Wrangler needs
+  22.12 or newer); nothing deploys from CI.
 
 - Plugin 0.8.1: `/random-knights:aieds-account-reset` shows the account total
   and asks before it resets it; it no longer resets as soon as it loads. The
