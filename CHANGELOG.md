@@ -64,6 +64,13 @@ the commit history. Numbers in parentheses are pull requests.
   `@randomknights/earthplus` already follows. `@randomknights/aieds-mcp`
   keeps the exact methodology version. CI checks that the installed package
   prints the maroon ramp.
+- Site: the standard site's home is now `standard.randomknights.ai`, with
+  staging at `stg.standard.randomknights.ai`. The page, its canonical URL, the
+  sitemap, the package and plugin homepages, the citation files and the docs
+  point there. `standard.rand0m.ai` keeps serving the same tree. The published
+  v2 schema `$id` and the `versions.json` source keep the old host, so nothing
+  that validates or pins against them breaks; the next schema version, v3,
+  takes the new host. No methodology, figure or schema change.
 
 ### Fixed
 

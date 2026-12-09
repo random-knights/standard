@@ -48,7 +48,7 @@ claimed and nothing is shipped for them. Hugging Face is covered by the
 `chat-completion` wrapper below and is not verified.
 
 AiEDs is the AI Energy Disclosure Standard, published by Random Knights at
-<https://standard.rand0m.ai>. This plugin lives in the same repository as the
+<https://standard.randomknights.ai>. This plugin lives in the same repository as the
 standard, in `plugins/random-knights`. The figures use AiEDs 2.5.1; the water part is
 methodology section 2.6.
 

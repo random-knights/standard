@@ -24,7 +24,7 @@ concurrency:
 
 env:
   STAGING_URL: https://abc-standard-rand0m-ai.web.app
-  STAGING_CUSTOM_URL: https://stg.standard.rand0m.ai
+  STAGING_CUSTOM_URL: https://stg.standard.randomknights.ai
   STAGING_BUCKET: randomknights-abc-staging-private
   SITE_PREFIX: standard
 

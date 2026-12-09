@@ -1,11 +1,14 @@
-// Builds the static site for standard.rand0m.ai: a thin machine-artifact
+// Builds the static site for standard.randomknights.ai: a thin machine-artifact
 // index, plus the artifact tree itself at the exact paths the schema's own
 // $id promises.
 //
 // ARCHITECTURE (owner decision, encoded here, not revisited):
-//   standard.rand0m.ai   MACHINE artifacts at versioned, permanent paths.
+//   standard.randomknights.ai
+//                         MACHINE artifacts at versioned, permanent paths.
 //                         Schemas, tables, the standards' text. Things
 //                         pin to these URLs, so nothing here ever moves.
+//                         The first host, standard.rand0m.ai, serves the
+//                         same tree, and published v2 schema $ids name it.
 //   randomknights.xyz     HUMAN home. Spec pages, demos, get-started.
 // This script builds the first. It links to the second; it does not
 // duplicate it. A rendered, styled reading experience belongs on xyz, which
@@ -79,7 +82,7 @@ if (methodologyVersion !== factors.methodologyVersion) {
 }
 
 const aiedsDir = artifactDirFromId(schema.$id); // "aieds/v2"
-const HOST = "https://standard.rand0m.ai";
+const HOST = "https://standard.randomknights.ai";
 
 // ONE BRAND NAME PER PROPERTY. The bracketed form was REPLACED on
 // 2026-09-23: Google brand verification rejected the bracketed letters, so
@@ -139,7 +142,9 @@ const AIEDS = {
   artifacts: [
     {
       label: "JSON Schema",
-      href: schema.$id,
+      // Linked on this host. The $id itself still names the host it was
+      // published under; v2 ids do not move.
+      href: `${HOST}/${aiedsDir}/aieds.schema.json`,
       license: "Apache 2.0",
       licenseHref: "/LICENSE",
     },
@@ -527,7 +532,7 @@ const invokedDirectly =
   process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url);
 if (invokedDirectly) {
   writeSite();
-  console.log(`standard.rand0m.ai site rendered to ${outputRoot}`);
+  console.log(`standard.randomknights.ai site rendered to ${outputRoot}`);
   console.log(`AiEDs artifacts served from /${aiedsDir}/`);
   console.log(
     `E+ methodology ${EPLUS.version} at /${EPLUS.dir}/ (${EPLUS.status || "no status line"})`,

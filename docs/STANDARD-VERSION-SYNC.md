@@ -120,7 +120,7 @@ required `CI Gate` check would never run and the pull request could never merge.
 
 1. Go to **github.com/organizations/random-knights/settings/apps** and choose
    **New GitHub App**.
-2. Name it `standard-sync`. Homepage `https://standard.rand0m.ai`.
+2. Name it `standard-sync`. Homepage `https://standard.randomknights.ai`.
 3. **Uncheck Webhook Active.** This App is driven by Actions, not by webhooks.
 4. Repository permissions, and nothing else:
    - **Contents: Read and write** (to push the branch)
@@ -188,7 +188,7 @@ credential that has not been created yet.
   a deliberately near-empty exception list. The marks are decoration and they do
   not change; the versions do.
 - It does not merge anything, ever.
-- It does not deploy the site. `standard.rand0m.ai` is published by hand from a
+- It does not deploy the site. `standard.randomknights.ai` is published by hand from a
   clean checkout of `main`, owner identity only, per CONTRIBUTING.md. **Until
   that deploy happens the live page keeps whatever it last had**, which is how a
   stale version survived on it.
