@@ -1,0 +1,20 @@
+{
+  "name": "@random-knights/aieds-mcp-worker",
+  "private": true,
+  "version": "0.0.0",
+  "description": "The hosted AiEDs MCP server (Cloudflare Worker, Streamable HTTP at /mcp). Never published to npm. Shares its tools with the stdio server in ../src.",
+  "type": "module",
+  "scripts": {
+    "prebuild": "cd .. && npm run build",
+    "check": "npm run prebuild && wrangler deploy --dry-run --outdir dist",
+    "dev": "npm run prebuild && wrangler dev",
+    "deploy": "npm run prebuild && wrangler deploy"
+  },
+  "license": "Apache-2.0",
+  "devDependencies": {
+    "wrangler": "4.172.1"
+  },
+  "engines": {
+    "node": ">=22.12.0"
+  }
+}
