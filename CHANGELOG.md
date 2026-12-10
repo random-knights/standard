@@ -20,6 +20,13 @@ the commit history. Numbers in parentheses are pull requests.
 
 ### Added
 
+- `aieds add-pc` adds another computer to your account with only
+  `npx @randomknights/aieds add-pc`: no plugin, no sign-in on that computer. It
+  reads the Claude Code, Codex and Grok Build session files there, shows the
+  totals and one receipt exactly as sent, asks, signs in by a code you approve
+  on any signed-in device, and sends only allowlisted numbers. Same receipt ids
+  as the hook, so nothing counts twice; a re-run sends only what is new.
+
 - Plugin 0.9.0: `/random-knights:aieds-connect` connects a computer to your
   reports page from inside Claude Code. It shows the consent text and asks
   first, then signs in with `aieds connect --start` and `--finish`, the
@@ -94,6 +101,10 @@ the commit history. Numbers in parentheses are pull requests.
 
 ### Fixed
 
+- `npx @randomknights/aieds status`, `contribute status` and `--version` now
+  print the npm package's version (2.5.2) instead of the plugin client version
+  (0.8.0) it was built from. The server and each record's `source` still get
+  the client version.
 - Plugin: `aieds receipt --last grok` stopped with an error before it read
   the session. It now reads the newest Grok Build session again.
 

@@ -752,7 +752,7 @@ async function runUsage(args, env = process.env) {
 }
 
 const USAGE =
-  "usage: aieds hook [host] | connect | disconnect | status | flush | install <host> | " +
+  "usage: aieds hook [host] | add-pc [--preview] [--yes] | connect | disconnect | status | flush | install <host> | " +
   "receipt [--session <id> | --transcript <file> | --last grok] [--json] | explain [--session <id>] [--json] | " +
   "account [reset] [--json] | " +
   "ollama | chat-completion | usage";
@@ -851,6 +851,11 @@ export async function main() {
     process.exitCode = await run(rest, commandIo(env));
     return;
   }
+  if (mode === "add-pc") {
+    const a = await import("./addpc.mjs");
+    process.exitCode = await a.runAddPc(rest, commandIo(env));
+    return;
+  }
   if (mode === "contribute") {
     const c = await import("./contribute.mjs");
     process.exitCode = await c.runContribute(rest, commandIo(env));
@@ -863,7 +868,7 @@ export async function main() {
   }
   if (mode === "--version" || mode === "-v" || mode === "version") {
     const s = await import("./syncclient.mjs");
-    console.log(s.CLIENT_VERSION);
+    console.log(s.displayVersion());
     return;
   }
   console.log(USAGE);

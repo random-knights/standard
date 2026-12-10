@@ -37,7 +37,11 @@ npx @randomknights/aieds ollama --model <name> "<prompt>"
 npx @randomknights/aieds install copilot
 npx @randomknights/aieds receipt --last grok
 npx @randomknights/aieds connect
+npx @randomknights/aieds add-pc
 ```
+
+`add-pc` adds another computer's numbers to your account with nothing else
+installed: it shows what it would send and asks first.
 
 It prints an AiEDs receipt for Ollama, Claude Code, Codex, Grok Build and the
 Copilot CLI. Until you run `aieds connect` it makes no network call (except the
