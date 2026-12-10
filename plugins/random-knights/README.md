@@ -378,6 +378,25 @@ link and wait while you press Approve. In a terminal:
 npx @randomknights/aieds connect
 ```
 
+### Add another computer
+
+On any other computer (a work laptop, a second desk), one command adds its
+numbers. It needs only Node, not the plugin, and nothing is signed in on that
+computer:
+
+```bash
+npx @randomknights/aieds add-pc
+```
+
+It reads the Claude Code, Codex and Grok Build session files already on that
+computer (they exist whatever hook a repository runs), shows the totals and one
+response exactly as it would be sent, and asks. On a yes it prints a link and a
+code: press Approve on your phone or any computer where you are signed in. Run
+it again later and it sends only what is new; a response the hook already sent
+is never counted twice. `--preview` shows everything and sends nothing. `--yes`
+skips the question for a tool that cannot answer one. Undo with
+`npx @randomknights/aieds disconnect`.
+
 `connect` prints what will be sent (the consent text) before it does anything,
 asks the service for a one-time code, prints a link, and waits while you open
 the link signed in and press Approve. `--open` also opens the link in your
@@ -399,6 +418,7 @@ folder somewhere else.
 | `aieds connect [--label <text>] [--open]` | Device-code sign-in (above). |
 | `aieds connect --consent` | Prints the consent text and whether this computer is connected. No network call, no file. |
 | `aieds connect --start [--open]` then `aieds connect --finish` | The same sign-in in two steps, for tools that show a command's output only when it ends. `--start` prints the link and keeps the pending sign-in in `connect-pending.json` (mode 0600); `--finish` waits for the approval and deletes that file whatever happens. |
+| `aieds add-pc [--preview] [--yes] [--label <text>]` | Adds this computer's past sessions to your account (above). Connects it first if needed. |
 | `aieds status` | Whether this device is connected, how many receipts wait, the counters, the last problem. Never prints the token. |
 | `aieds flush` | Send the queue now. |
 | `aieds disconnect` | Revoke this device's token, delete the token file and the queue. |

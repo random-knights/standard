@@ -35,6 +35,7 @@ const EXPECTED = {
     "package.json",
     "spec/aieds.schema.json",
     "spec/v2/aieds-factors.json",
+    "src/cli/addpc.mjs",
     "src/cli/aieds.mjs",
     "src/cli/connect.mjs",
     "src/cli/consent-contribute.txt",
@@ -264,7 +265,14 @@ for (const name of Object.keys(EXPECTED)) {
     // status that says nothing leaves the computer, and an install that only
     // shows a diff. Everything goes to a throwaway config and Copilot home.
     const home = mkdtempSync(join(tmpdir(), "npm-aieds-home-"));
-    const env = { ...process.env, AIEDS_CONFIG_DIR: join(home, "cfg"), COPILOT_HOME: join(home, "copilot") };
+    const env = {
+      ...process.env,
+      AIEDS_CONFIG_DIR: join(home, "cfg"),
+      COPILOT_HOME: join(home, "copilot"),
+      CLAUDE_CONFIG_DIR: join(home, "claude"),
+      CODEX_HOME: join(home, "codex"),
+      GROK_HOME: join(home, "grok"),
+    };
     const bin = (args) =>
       execSync(`npm exec --offline -- aieds ${args}`, { cwd: app, encoding: "utf8", env, stdio: ["ignore", "pipe", "inherit"] });
     try {
@@ -289,7 +297,8 @@ for (const name of Object.keys(EXPECTED)) {
       if (!status.startsWith(`aieds ${manifest.version}\n`)) fail(`aieds: status did not open with aieds ${manifest.version}`);
       if (!/not connected/.test(status)) fail("aieds: status did not say it is not connected");
       if (!/Nothing was written/.test(bin("install copilot"))) fail("aieds: install copilot did not stop at the diff");
-      console.log("aieds bin ok (version, usage, maroon light theme, status, install diff)");
+      if (!/No AI sessions/.test(bin("add-pc --preview"))) fail("aieds: add-pc --preview did not run");
+      console.log("aieds bin ok (version, usage, maroon light theme, status, install diff, add-pc preview)");
     } catch (err) {
       fail(`aieds: the installed bin failed: ${err.message}`);
     }
