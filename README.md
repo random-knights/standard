@@ -10,9 +10,9 @@
 <h3 align="center" style="color:#ff4124">Random Knights | Standard</h3>
 
   <p align="center">
-    🏫 <a href="https://rand0m.ai">rand0m.ai</a> 2025-2030 🛸 roswell, ga 🍑 <a href="https://randomknights.xyz">ᴚk.xyz</a> + <a href="https://randomknights.llc">ᴚk.llc</a> + <a href="https://randomknights.org">ᴚk.org</a> 🏰
+    🏫 <a href="https://randomknights.ai">ᴚk.ai</a> 2025-2030 🛸 roswell, ga 🍑 <a href="https://randomknights.xyz">ᴚk.xyz</a> + <a href="https://randomknights.llc">ᴚk.llc</a> + <a href="https://randomknights.org">ᴚk.org</a> 🏰
     <br />
-    🌝 <a href="https://randomly.engineering">randomly.engineering</a> & <a href="https://knightly.engineering">knightly.engineering</a> 🌚
+    🌝 <a href="https://randomknights.ai/random1y">random1y</a> & <a href="https://randomknights.ai/knight1y">knight1y</a> 🌚
     <br />
     <br />
     <a href="https://randomknights.xyz"><strong>Read our docs site &raquo;</strong></a>
@@ -96,7 +96,7 @@ disclosures for AI models, agents, and apps.
 AiEDs surfaces:
 
 - **`/spec`** - the JSON Schema (`aieds.schema.json`) + methodology (`methodology.md`) + conformance examples.
-- **`/lib`** - the reference library (TypeScript/Node): **tokens + model in; energy-first disclosure out** (energy modeled from per-model coefficients, carbon derived from energy), byte-mirroring the rand0m.ai app so app and standard agree to the number.
+- **`/lib`** - the reference library (TypeScript/Node): **tokens + model in; energy-first disclosure out** (energy modeled from per-model coefficients, carbon derived from energy), byte-mirroring the Rand0m AI app so app and standard agree to the number.
 - **`/mcp`** - a keyless MCP server (TypeScript/Node) exposing three tools: `aieds_estimate`, `aieds_factors`, `aieds_disclose`.
 
 > **CURRENT VERSION: methodology 2.2.0 (MCP server 2.0.1). Versions 1.x are
@@ -110,7 +110,7 @@ AiEDs surfaces:
 **Metric hierarchy** (methodology section 1.1): Level 1 modeled scientific estimates (energy, CO2e) -> Level 2 operational metrics (tokens, cost, latency) -> Level 3 human equivalencies (Tree-Time, phone charges, ...; educational only, never offsets).
 
 > **AiEDs scope is device / usage / inference / training.**
-> It is NOT the planetary Earth Health Score produced by `rand0m.ai/earthHealthScoreRefresh`. See [spec/methodology.md section 1](spec/methodology.md#1-scope-and-non-overlap).
+> It is NOT the planetary Earth Health Score produced by the Rand0m AI app (`earthHealthScoreRefresh`). See [spec/methodology.md section 1](spec/methodology.md#1-scope-and-non-overlap).
 
 ### Install the Claude Code plugin
 
@@ -485,7 +485,7 @@ AiEDs is specified in an owner-ratified architecture decision record. The key de
 | Coefficient tables   | `spec/v2/aieds-factors.json` | CC BY 4.0  | The published factor data every surface reads                                                                                                                |
 | Measurements         | `spec/measurements/`         | CC BY 4.0  | Measurement harnesses (their code is Apache 2.0), method documents and raw power samples. EVIDENCE, not coefficients: nothing here is in a factor table unless a factor table cites it. |
 | Examples             | `spec/examples/`             | CC BY 4.0  | 4 valid disclosures, 3 superseded-1.x records the schema must reject, and a conformance script                                                               |
-| Reference library    | `lib/`                       | Apache 2.0 | Energy-first disclosures: per-model coefficients + provenance + citations (mirrors the rand0m.ai app; contract-tested)                                       |
+| Reference library    | `lib/`                       | Apache 2.0 | Energy-first disclosures: per-model coefficients + provenance + citations (mirrors the Rand0m AI app; contract-tested)                                       |
 | MCP server           | `mcp/`                       | Apache 2.0 | TypeScript Node MCP: estimate / factors / disclose                                                                                                           |
 | Claude Code plugin   | `plugins/random-knights/`    | Apache 2.0 | An AiEDs receipt after every Claude Code or Codex response, computed locally from token usage with the reference library; Grok Build session files, Ollama and Hugging Face responses are read too (see the plugin README for what is verified). Marketplace: `.claude-plugin/marketplace.json` |
 | E+                   | `eplus/v1/methodology.md`    | CC BY 4.0  | E+ - Earth + Ai Impact Standard, 1.2.1, ratified 2026-09-22. The canonical text, including the public implementation changelog.                              |
@@ -841,7 +841,7 @@ full terms.
 [Perplexity]: https://img.shields.io/badge/Perplexity-b1fec8?style=for-the-badge&logo=perplexity&logoColor=white
 [Perplexity-url]: https://www.perplexity.ai/
 [Rand0mAI]: https://img.shields.io/badge/Rand0m.AI-FF4124?style=for-the-badge
-[Rand0mAI-url]: https://rand0m.ai/
+[Rand0mAI-url]: https://randomknights.ai/
 [HuggingFace]: https://img.shields.io/badge/HuggingFace-b1fec8?style=for-the-badge&logo=huggingface&logoColor=white
 [HuggingFace-url]: https://www.huggingface.co/
 [Ollama]: https://img.shields.io/badge/Ollama-b1fec8?style=for-the-badge&logo=ollama&logoColor=white

@@ -321,7 +321,7 @@ Until you run `aieds connect` or `aieds contribute on`:
 - Prompt and response text are never stored, printed, logged or sent.
 
 After you run `aieds connect`, and only then, each response's receipt goes to
-your own account on knightly.engineering. Exactly these allowlisted numbers and
+your own account at randomknights.ai/reports. Exactly these allowlisted numbers and
 names are sent per response, and nothing else:
 
 ```text
@@ -347,12 +347,12 @@ client checks every receipt against this list before it queues it, and the
 service rejects any other field by name.
 
 It is off with `aieds disconnect`, off for one run with `AIEDS_SYNC=off`, and
-the data you sent can be deleted on knightly.engineering/reports. See
+the data you sent can be deleted on randomknights.ai/reports. See
 [Send receipts to your account](#send-receipts-to-your-account).
 
 ## Send receipts to your account
 
-This is optional. It needs a free sign-in at knightly.engineering/reports.
+This is optional. It needs a free sign-in at randomknights.ai/reports.
 
 ```bash
 npx @randomknights/aieds connect
