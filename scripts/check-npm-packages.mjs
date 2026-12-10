@@ -268,7 +268,9 @@ for (const name of Object.keys(EXPECTED)) {
     const bin = (args) =>
       execSync(`npm exec --offline -- aieds ${args}`, { cwd: app, encoding: "utf8", env, stdio: ["ignore", "pipe", "inherit"] });
     try {
-      if (!/^\d+\.\d+\.\d+/.test(bin("--version"))) fail("aieds: --version printed no version");
+      // The installed bin says the version npm installed, not the plugin's.
+      const said = bin("--version").trim();
+      if (said !== manifest.version) fail(`aieds: --version printed ${said}, the package is ${manifest.version}`);
       if (!/^this response {3}/m.test(bin("usage --provider Test --model test-model --input 100 --output 20"))) {
         fail("aieds: usage printed no receipt");
       }
@@ -283,7 +285,9 @@ for (const name of Object.keys(EXPECTED)) {
         stdio: ["ignore", "pipe", "inherit"],
       });
       if (!painted.includes("\u001b[1;38;2;114;56;72m")) fail("aieds: the light theme did not print the maroon ramp");
-      if (!/not connected/.test(bin("status"))) fail("aieds: status did not say it is not connected");
+      const status = bin("status");
+      if (!status.startsWith(`aieds ${manifest.version}\n`)) fail(`aieds: status did not open with aieds ${manifest.version}`);
+      if (!/not connected/.test(status)) fail("aieds: status did not say it is not connected");
       if (!/Nothing was written/.test(bin("install copilot"))) fail("aieds: install copilot did not stop at the diff");
       console.log("aieds bin ok (version, usage, maroon light theme, status, install diff)");
     } catch (err) {

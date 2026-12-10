@@ -5,12 +5,14 @@
 // backend's documented contract.
 import assert from "node:assert/strict";
 import test from "node:test";
-import { existsSync, readFileSync, readdirSync, statSync } from "node:fs";
+import { existsSync, mkdtempSync, readFileSync, readdirSync, statSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { pathToFileURL } from "node:url";
 import { join } from "node:path";
 
 import { receiptProblem, RECEIPT_FIELD_NAMES } from "../scripts/receipts.mjs";
 import { loadState, readQueue } from "../scripts/store.mjs";
-import { flushQueue } from "../scripts/syncclient.mjs";
+import { CLIENT_VERSION, displayVersion, flushQueue } from "../scripts/syncclient.mjs";
 import { queueAndFlush } from "../scripts/syncflow.mjs";
 import {
   connectDirect,
@@ -487,4 +489,17 @@ test("receipt --format rk-receipts prints every response of a transcript as a re
   assert.equal(lines.length, 2);
   // The fixture's own response times are 2026-01-01; judge them as of the day they were captured.
   for (const l of lines) assert.equal(receiptProblem(JSON.parse(l), Date.parse("2026-10-20T15:00:00Z")), null);
+});
+
+test("the printed version is the npm package's inside the package, the plugin's otherwise", () => {
+  const dir = mkdtempSync(join(tmpdir(), "aieds-version-"));
+  const pkg = join(dir, "package.json");
+  writeFileSync(pkg, JSON.stringify({ name: "@randomknights/aieds", version: "2.5.2" }));
+  assert.equal(displayVersion(pathToFileURL(pkg)), "2.5.2");
+  // Some other package.json above the scripts is not ours: keep the plugin's.
+  writeFileSync(pkg, JSON.stringify({ name: "something-else", version: "9.9.9" }));
+  assert.equal(displayVersion(pathToFileURL(pkg)), CLIENT_VERSION);
+  assert.equal(displayVersion(pathToFileURL(join(dir, "missing.json"))), CLIENT_VERSION);
+  // From the plugin itself (no npm package.json two levels up): the plugin's version.
+  assert.equal(displayVersion(), CLIENT_VERSION);
 });

@@ -35,7 +35,7 @@ import {
   writeAtomic,
 } from "./store.mjs";
 import {
-  CLIENT_VERSION,
+  displayVersion,
   DEFAULT_ENDPOINT,
   endpointProblem,
   flushQueue,
@@ -336,7 +336,7 @@ export async function runStatus(args, io) {
   const nowMs = io.nowMs ?? Date.now();
   const conn = loadConnection(env);
   const state = loadState(env);
-  out(`aieds ${CLIENT_VERSION}`);
+  out(`aieds ${displayVersion()}`);
   if (syncDisabled(env)) out("Sync: switched off for this process (AIEDS_SYNC).");
   if (conn === undefined) {
     out("Sync: not connected. Nothing leaves this computer. Run `aieds connect` to send receipts to your own account.");

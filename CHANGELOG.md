@@ -94,6 +94,10 @@ the commit history. Numbers in parentheses are pull requests.
 
 ### Fixed
 
+- `npx @randomknights/aieds status`, `contribute status` and `--version` now
+  print the npm package's version (2.5.2) instead of the plugin client version
+  (0.8.0) it was built from. The server and each record's `source` still get
+  the client version.
 - Plugin: `aieds receipt --last grok` stopped with an error before it read
   the session. It now reads the newest Grok Build session again.
 

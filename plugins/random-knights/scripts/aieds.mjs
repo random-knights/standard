@@ -863,7 +863,7 @@ export async function main() {
   }
   if (mode === "--version" || mode === "-v" || mode === "version") {
     const s = await import("./syncclient.mjs");
-    console.log(s.CLIENT_VERSION);
+    console.log(s.displayVersion());
     return;
   }
   console.log(USAGE);

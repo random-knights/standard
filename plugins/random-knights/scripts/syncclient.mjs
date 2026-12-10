@@ -12,6 +12,7 @@
 //     the rate-limit rejections of a 200). A 4xx that says "this payload is
 //     wrong" drops that batch and counts it: retrying would never help.
 
+import { readFileSync } from "node:fs";
 import {
   clearConnection,
   loadConnection,
@@ -27,6 +28,23 @@ import { MAX_RECEIPTS_PER_BATCH, batchBody } from "./receipts.mjs";
 export const CLIENT_NAME = "aieds-cli";
 /** Keep equal to plugins/random-knights/package.json (a test checks). */
 export const CLIENT_VERSION = "0.9.0";
+
+/**
+ * The version `aieds --version` and the status lines print. Inside the npm
+ * package (src/cli/ under the package root) that is the package's own version,
+ * so `npx @randomknights/aieds status` says the version npm installed. Inside
+ * the plugin it is the plugin's version, CLIENT_VERSION. CLIENT_VERSION stays
+ * what the server and the record's `source` see.
+ */
+export function displayVersion(pkgUrl = new URL("../../package.json", import.meta.url)) {
+  try {
+    const pkg = JSON.parse(readFileSync(pkgUrl, "utf8"));
+    if (pkg && pkg.name === "@randomknights/aieds" && typeof pkg.version === "string") return pkg.version;
+  } catch {
+    // Not inside the npm package: fall through.
+  }
+  return CLIENT_VERSION;
+}
 /** The shared functions project (production). Staging is randomknights-abc. */
 export const DEFAULT_ENDPOINT = "https://us-central1-randomknights-xyz.cloudfunctions.net";
 
