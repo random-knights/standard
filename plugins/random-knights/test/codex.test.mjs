@@ -22,7 +22,7 @@ import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
 import { disclosureFromResponse } from "../vendor/lib/dist/index.js";
-import { disclose, formatReceipt, parseSession, receiptFor } from "../scripts/core.mjs";
+import { connectHint, disclose, formatReceipt, parseSession, receiptFor } from "../scripts/core.mjs";
 import { plainEnv, scopeLines } from "./helpers.mjs";
 import {
   TESTED_HOSTS,
@@ -185,9 +185,11 @@ test("codex hook: prints the receipt as systemMessage with the five-line shape",
   const out = JSON.parse(r.stdout);
   assert.deepEqual(Object.keys(out), ["systemMessage"]);
   const lines = out.systemMessage.split("\n");
-  assert.equal(lines.length, 9);
+  // Nine receipt lines, then the one-time connect note (a fresh config folder).
+  assert.equal(lines.length, 10);
   assert.equal(lines[0], "AiEDs energy receipt");
   assert.match(lines[8], /^A guess, not a measurement\. Cached text counted as free\./);
+  assert.equal(lines[9], connectHint("codex"));
   assert.doesNotMatch(out.systemMessage, CANARIES);
   // The response and session lines are the formatter's for this rollout:
   // turn-B's 15,733 in and 5 out, and all three calls (see the energy test above).

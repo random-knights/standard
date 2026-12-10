@@ -20,6 +20,16 @@ the commit history. Numbers in parentheses are pull requests.
 
 ### Added
 
+- Plugin 0.9.0: `/random-knights:aieds-connect` connects a computer to your
+  reports page from inside Claude Code. It shows the consent text and asks
+  first, then signs in with `aieds connect --start` and `--finish`, the
+  existing device-code flow split in two for tools that show output only when
+  a command ends. The first receipt on a computer that is not connected ends
+  with a one-time line on how to connect. The community totals are hidden
+  until their service is live: `aieds contribute on` against production says
+  they are not available yet. The connect consent text and the disconnect
+  message point at randomknights.ai/reports instead of the archived
+  knightly.engineering. No figure, coefficient or rounding rule changes.
 - Plugin 0.8.1: `/random-knights:aieds-account-reset` shows the account total
   and asks before it resets it; it no longer resets as soon as it loads. The
   `aieds account reset` command is unchanged. The marketplace entry now names

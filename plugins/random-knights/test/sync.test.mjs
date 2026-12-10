@@ -81,6 +81,58 @@ test("connect: consent text first, link and code, token stored and never printed
   }
 });
 
+test("connect --consent: the consent text and the state, with no network call and no file", async () => {
+  const { dir, server, env } = await setup();
+  try {
+    const r = await runCli(["connect", "--consent", "--endpoint", server.base], { env });
+    assert.equal(r.code, 0, r.stdout + r.stderr);
+    assert.match(r.stdout, /^Connect this device to your Random Knights account\?/);
+    assert.match(r.stdout, /randomknights\.ai\/reports/);
+    assert.doesNotMatch(r.stdout, /knightly/);
+    assert.match(r.stdout, /This computer is not connected\. Right now nothing leaves it\./);
+    assert.equal(server.requests.length, 0);
+    assert.ok(!existsSync(join(dir, "config")) || filesIn(join(dir, "config")).length === 0);
+
+    await connectDirect(env, server);
+    const again = await runCli(["connect", "--consent"], { env });
+    assert.match(again.stdout, /already connected/);
+    assert.doesNotMatch(again.stdout, /Connect this device/);
+  } finally {
+    await server.close();
+  }
+});
+
+test("connect --start then --finish: link and code first, the pending file is removed, token stored", async () => {
+  const { dir, server, env } = await setup();
+  try {
+    const start = await runCli(["connect", "--start", "--endpoint", server.base], { env });
+    assert.equal(start.code, 0, start.stdout + start.stderr);
+    assert.doesNotMatch(start.stdout, /Connect this device/, "the consent text was shown by --consent");
+    assert.match(start.stdout, /\/reports\/connect\/\?code=KNGT-7QMP/);
+    assert.match(start.stdout, /aieds connect --finish/);
+    assert.equal(server.polls, 0, "--start does not wait");
+    assert.match(server.lastStart.deviceLabel, /^(win32|linux|darwin) device$/);
+    const pending = join(dir, "config", "connect-pending.json");
+    assert.ok(existsSync(pending));
+    if (process.platform !== "win32") assert.equal(statSync(pending).mode & 0o777, 0o600);
+    assert.ok(!existsSync(join(dir, "config", "sync.json")));
+
+    const finish = await runCli(["connect", "--finish"], { env });
+    assert.equal(finish.code, 0, finish.stdout + finish.stderr);
+    assert.match(finish.stdout, /Connected\./);
+    assert.ok(!existsSync(pending), "the pending sign-in is deleted");
+    const token = `rkd_${"T".repeat(43)}`;
+    assert.ok(!finish.stdout.includes(token));
+    assert.ok(readFileSync(join(dir, "config", "sync.json"), "utf8").includes(token));
+
+    const none = await runCli(["connect", "--finish"], { env: { ...env, AIEDS_CONFIG_DIR: join(dir, "other") } });
+    assert.equal(none.code, 1);
+    assert.match(none.stdout, /No sign-in is waiting/);
+  } finally {
+    await server.close();
+  }
+});
+
 test("connect: without a terminal it does not send the computer's name", async () => {
   const { server, env } = await setup();
   try {
@@ -164,7 +216,7 @@ test("hook: the response's receipt reaches the backend, allowlisted, and a repla
     assert.equal(req.headers.origin, undefined);
     const body = JSON.parse(req.raw);
     assert.equal(body.schema, "rk-receipts/1");
-    assert.deepEqual(body.client, { name: "aieds-cli", version: "0.8.1", host: "claude" });
+    assert.deepEqual(body.client, { name: "aieds-cli", version: "0.9.0", host: "claude" });
     assert.equal(body.receipts.length, 1, "one receipt for the latest response, not the session total");
     for (const r of body.receipts) {
       for (const k of Object.keys(r)) assert.ok(RECEIPT_FIELD_NAMES.includes(k), k);
