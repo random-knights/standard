@@ -237,7 +237,14 @@ jobs:
             else
               git push origin "$BRANCH"
             fi
-            if ! gh pr view "$BRANCH" --repo "random-knights/$repo" --json number >/dev/null 2>&1; then
+            # ONLY AN OPEN PULL REQUEST COUNTS. Fixed 2026-12-10. This was
+            # `gh pr view "$BRANCH"`, which also finds a MERGED pull request
+            # for the branch. Once the first sync PR merged, every later run
+            # pushed the fix branch and then skipped opening a PR, so the
+            # AiEDs 2.5.1 move (2026-11-19) never reached the consumers and
+            # the weekly drift check in .github went red on Nov 30 and Dec 7.
+            open_prs=$(gh pr list --repo "random-knights/$repo" --head "$BRANCH" --state open --json number --jq 'length')
+            if [ "$open_prs" = "0" ]; then
               gh pr create --repo "random-knights/$repo" \
                 --head "$BRANCH" \
                 --title "chore(readme): sync the generated README blocks" \
