@@ -33,6 +33,7 @@ import {
 import {
   REQUIRED_COPY,
   comparisonLine,
+  connectHint,
   disclose,
   expandHome,
   findTranscript,
@@ -357,6 +358,8 @@ const ALL_TEXTS = () => {
     linkedReceipt: formatReceipt(receipt, { ...account, linked: true }),
     mixedReceipt: formatReceipt(mixed, account),
     response: formatResponseReceipt(receipt.response),
+    connectHintClaude: connectHint("claude"),
+    connectHintOther: connectHint("codex"),
     account: formatAccount(account, { sessions: 1, since: "2026-10-26T00:00:00.000Z" }),
     explain: formatExplanation(),
     explainWithReceipt: formatExplanation(receipt, account),
@@ -834,8 +837,9 @@ test("hook: prints exactly the systemMessage the library-backed formatter builds
 
     // A fresh account holds this one session, so the account is the session.
     const receipt = receiptFor(parseTranscript(fixtureText("session-tool-turns.jsonl")));
+    // The first receipt on a fresh config folder also carries the one-time connect note.
     const expected = formatReceipt(receipt, { counted: receipt.session.counted, linked: false });
-    assert.equal(out.systemMessage, expected);
+    assert.equal(out.systemMessage, `${expected}\n${connectHint("claude")}`);
 
     // And the number in it is the library's number with the cache reads left
     // out (turn 2: 7 plain, 27,450 cache read, 390 out).
@@ -897,7 +901,7 @@ test("hook: a transcript whose first conversation record sits megabytes in still
     const receipt = receiptFor(parseTranscript(fixtureText("session-tool-turns.jsonl")));
     assert.equal(
       out.systemMessage,
-      formatReceipt(receipt, { counted: receipt.session.counted, linked: false }),
+      `${formatReceipt(receipt, { counted: receipt.session.counted, linked: false })}\n${connectHint("claude")}`,
     );
     assert.doesNotMatch(r.stdout, CANARIES);
   } finally {
@@ -1026,7 +1030,8 @@ test("account hook: the same session twice is counted once; a second session add
     const input = (id) => ({ session_id: id, transcript_path: fixture("session-owner-sample.jsonl") });
     const one = JSON.parse((await runHook(input("00000000-0000-4000-8000-0000000000d1"), { env })).stdout).systemMessage;
     const again = JSON.parse((await runHook(input("00000000-0000-4000-8000-0000000000d1"), { env })).stdout).systemMessage;
-    assert.equal(again, one, "a repeated Stop for the same session changes nothing");
+    // The first receipt here carries the one-time connect note; nothing else changes.
+    assert.equal(one, `${again}\n${connectHint("claude")}`, "a repeated Stop for the same session changes nothing");
     const lines = one.split("\n");
     assert.equal(lines[4].replace(/^your account on this computer\s+/, ""), lines[3].replace(/^this session\s+/, ""));
     const two = JSON.parse((await runHook(input("00000000-0000-4000-8000-0000000000d2"), { env })).stdout).systemMessage;
@@ -1039,6 +1044,39 @@ test("account hook: the same session twice is counted once; a second session add
     };
     assert.equal(two, formatReceipt(receipt, { counted: doubled, linked: false }));
     assert.equal(accountTotal(loadAccount(env)).sessions, 2);
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
+});
+
+test("connect note: only under the first receipt on an unlinked computer, never with AIEDS_SYNC=off", async () => {
+  const dir = tmp();
+  try {
+    const input = (id) => ({ session_id: id, transcript_path: fixture("session-owner-sample.jsonl") });
+    const hint = connectHint("claude");
+    const env = { AIEDS_CONFIG_DIR: join(dir, "first") };
+    const first = JSON.parse((await runHook(input("00000000-0000-4000-8000-0000000000f1"), { env })).stdout).systemMessage;
+    assert.ok(first.endsWith(`\n${hint}`), first);
+    assert.match(hint, /run \/random-knights:aieds-connect\./);
+    for (const id of ["00000000-0000-4000-8000-0000000000f1", "00000000-0000-4000-8000-0000000000f2"]) {
+      const later = JSON.parse((await runHook(input(id), { env })).stdout).systemMessage;
+      assert.ok(!later.includes(hint), "the note shows once");
+    }
+    // After a reset the account file is still there, so the note does not come back.
+    resetAccount(env);
+    const afterReset = JSON.parse((await runHook(input("00000000-0000-4000-8000-0000000000f3"), { env })).stdout).systemMessage;
+    assert.ok(!afterReset.includes(hint));
+
+    const off = { AIEDS_CONFIG_DIR: join(dir, "off"), AIEDS_SYNC: "off" };
+    const quiet = JSON.parse((await runHook(input("00000000-0000-4000-8000-0000000000f4"), { env: off })).stdout).systemMessage;
+    assert.ok(!quiet.includes(hint));
+
+    const linked = { AIEDS_CONFIG_DIR: join(dir, "linked") };
+    saveConnection({ endpoint: "https://127.0.0.1:9", token: `rkd_${"T".repeat(43)}`, deviceId: "d", connectedAt: "" }, linked);
+    const withLink = JSON.parse(
+      (await runHook(input("00000000-0000-4000-8000-0000000000f5"), { env: { ...linked, AIEDS_SYNC: "" } , timeoutMs: 20000 })).stdout,
+    ).systemMessage;
+    assert.ok(!withLink.includes(hint), "a linked computer gets no note");
   } finally {
     rmSync(dir, { recursive: true, force: true });
   }
@@ -1414,7 +1452,7 @@ test("manifests: plugin.json, marketplace.json, hooks and skills are consistent"
   assert.ok(stop.timeout <= 30, "a short timeout: a receipt must never stall a session");
   assert.deepEqual(Object.keys(hooks.hooks), ["Stop"]);
 
-  for (const skill of ["aieds", "aieds-explain", "aieds-account", "aieds-account-reset"]) {
+  for (const skill of ["aieds", "aieds-explain", "aieds-account", "aieds-account-reset", "aieds-connect"]) {
     const body = readFileSync(join(pluginRoot, "skills", skill, "SKILL.md"), "utf8");
     assert.match(body, new RegExp(`^---\\nname: ${skill}\\n`));
     assert.match(body, /\ndescription: .+\n/);
@@ -1436,6 +1474,19 @@ test("manifests: plugin.json, marketplace.json, hooks and skills are consistent"
   assert.match(reset, /\n   `node "\$\{CLAUDE_PLUGIN_ROOT\}\/scripts\/aieds\.mjs" account reset`\n/);
   assert.match(reset, /Only if their answer is a clear yes/);
   assert.doesNotMatch(show + reset, /ARGUMENTS/);
+});
+
+test("connect skill: loading it only prints the consent text, and it asks before any sign-in", () => {
+  const body = readFileSync(join(pluginRoot, "skills", "aieds-connect", "SKILL.md"), "utf8");
+  // The one command run as the skill loads is the offline --consent.
+  const loaded = [...body.matchAll(/!`([^`]*)`/g)].map((m) => m[1]);
+  assert.deepEqual(loaded, ['node "${CLAUDE_PLUGIN_ROOT}/scripts/aieds.mjs" connect --consent']);
+  assert.match(body, /Only if their answer is a clear yes/);
+  assert.match(body, /\n   `node "\$\{CLAUDE_PLUGIN_ROOT\}\/scripts\/aieds\.mjs" connect --start --open`\n/);
+  assert.match(body, /\n   `node "\$\{CLAUDE_PLUGIN_ROOT\}\/scripts\/aieds\.mjs" connect --finish`\n/);
+  assert.ok(body.indexOf("clear yes") < body.indexOf("connect --start"), "the question comes before the sign-in");
+  assert.doesNotMatch(body, /ARGUMENTS/);
+  assert.doesNotMatch(body, /contribute/);
 });
 
 test("no personal paths or secrets in committed plugin files", () => {

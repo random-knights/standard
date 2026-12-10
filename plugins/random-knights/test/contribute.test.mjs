@@ -82,6 +82,17 @@ test("default OFF (real processes): status, preview, a hook and an unknown comma
   }
 });
 
+// -- on: hidden while the service is not live ----------------------------------------------------
+
+test("on: against production it says the service is not available yet, before the consent text or any call", async () => {
+  const dir = tmpDir();
+  // No AIEDS_COMMUNITY_URL and no --staging: production.
+  const r = await runCli(["contribute", "on"], { input: "y\n", env: hermeticEnv(dir, { AIEDS_COMMUNITY_URL: "", AIEDS_CONTRIBUTE: "", CI: "" }) });
+  assert.equal(r.code, 0);
+  assert.equal(r.stdout, "Community totals are not available yet. Nothing was turned on.\n");
+  assert.ok(!existsSync(join(dir, "config", "contribute.json")));
+});
+
 // -- on: consent --------------------------------------------------------------------------------
 
 test("on: prints the approved consent text byte for byte, then asks, before any network call", async () => {

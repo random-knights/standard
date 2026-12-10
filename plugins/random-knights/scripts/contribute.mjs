@@ -12,6 +12,7 @@ import {
   CONSENT_VERSION,
   callApi,
   chooseEndpoint,
+  communityHidden,
   buildUploads,
   clearContribute,
   clearContributeQueue,
@@ -108,6 +109,11 @@ async function runOn(args, io) {
   if (existing?.enabled) {
     out("Contributing is already ON.");
     return runStatus([], io, { network: false });
+  }
+
+  if (communityHidden(chooseEndpoint(args, env))) {
+    out("Community totals are not available yet. Nothing was turned on.");
+    return 0;
   }
 
   if (args.includes("--yes")) {

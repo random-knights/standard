@@ -6,20 +6,33 @@
 // waits while the user approves it in the browser, signed in to their own
 // account. The per-device token that comes back is stored with mode 0600 and is
 // never printed.
+//
+// For hosts whose tools show a command's output only when it ends (the
+// /random-knights:aieds-connect skill in Claude Code), the same flow is split in
+// three: `--consent` prints the consent text and the current state with no
+// network call, `--start` asks for the code, prints the link and keeps the
+// pending sign-in in connect-pending.json (mode 0600), and `--finish` waits for
+// the approval and deletes that file whatever the outcome.
 
 import { spawn } from "node:child_process";
 import { hostname, platform } from "node:os";
 import { createInterface } from "node:readline";
 
+import { existsSync, unlinkSync } from "node:fs";
+import { join } from "node:path";
+
 import {
   clearConnection,
+  configDir,
   loadConnection,
   loadState,
   paths,
+  readJson,
   readQueue,
   saveConnection,
   saveState,
   syncDisabled,
+  writeAtomic,
 } from "./store.mjs";
 import {
   CLIENT_VERSION,
@@ -37,7 +50,7 @@ export const CONSENT_TEXT = [
   "Connect this device to your Random Knights account?",
   "If you approve, after each AI response on this device we send us five kinds of numbers: when it happened, the model name, how many tokens went in and out, and the energy, carbon, water and tree-time we estimated from them. We also send the name of the tool (for example claude-code) and a random id so the same response is never counted twice.",
   "We never send your prompts, the replies, file names, folder names, project names, API keys or your computer's name (unless you typed a device label).",
-  "We use the numbers to fill your reports. You can disconnect this device any time on knightly.engineering/reports, and you can delete everything we received. You must be 13 or older.",
+  "We use the numbers to fill your reports. You can disconnect this device any time on randomknights.ai/reports, and you can delete everything we received. You must be 13 or older.",
 ].join("\n\n");
 
 const LABEL_RE = /^[A-Za-z0-9 ._()-]{1,60}$/;
@@ -96,8 +109,32 @@ export function openUrl(url) {
 
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
+const PENDING_FILE = "connect-pending.json";
+
+export function pendingPath(env = process.env) {
+  return join(configDir(env), PENDING_FILE);
+}
+
+function clearPending(env) {
+  try {
+    if (existsSync(pendingPath(env))) unlinkSync(pendingPath(env));
+  } catch {
+    // best effort
+  }
+}
+
+/** The pending sign-in `--start` left, or undefined when there is none or it is unusable. */
+export function loadPending(env = process.env) {
+  const p = readJson(pendingPath(env));
+  if (p === undefined || p === null || typeof p !== "object") return undefined;
+  if (typeof p.deviceCode !== "string" || typeof p.endpoint !== "string") return undefined;
+  if (!Number.isFinite(p.expiresAtMs) || !Number.isFinite(p.intervalMs)) return undefined;
+  return p;
+}
+
 /**
- * `aieds connect [--label <text>] [--endpoint <url>] [--open] [--force]`.
+ * `aieds connect [--label <text>] [--endpoint <url>] [--open] [--force]`,
+ * and the split form `--consent`, `--start`, `--finish` (see the top of this file).
  * `io` = { stdout, stderr, stdin, env, fetchImpl, sleepImpl, isTTY }.
  * Returns the exit code.
  */
@@ -105,6 +142,8 @@ export async function runConnect(args, io) {
   const out = (s) => io.stdout.write(`${s}\n`);
   const env = io.env ?? process.env;
   const sleepImpl = io.sleepImpl ?? sleep;
+
+  if (args.includes("--finish")) return finishConnect(io, out, env, sleepImpl);
 
   if (syncDisabled(env)) {
     out("AIEDS_SYNC is off, so nothing will be connected. Unset it to connect.");
@@ -117,6 +156,14 @@ export async function runConnect(args, io) {
     return 0;
   }
 
+  if (args.includes("--consent")) {
+    // No network call and no file: the text the person reads before saying yes.
+    out(CONSENT_TEXT);
+    out("");
+    out("This computer is not connected. Right now nothing leaves it.");
+    return 0;
+  }
+
   const endpoint = (argValue(args, "--endpoint") ?? env.AIEDS_SYNC_ENDPOINT ?? DEFAULT_ENDPOINT).replace(/\/+$/, "");
   const bad = endpointProblem(endpoint);
   if (bad !== null) {
@@ -124,14 +171,18 @@ export async function runConnect(args, io) {
     return 2;
   }
 
-  // The consent text comes BEFORE any network call and before any link.
-  out(CONSENT_TEXT);
-  out("");
+  const split = args.includes("--start");
+  // The consent text comes BEFORE any network call and before any link. The
+  // split form printed it with --consent and asked before --start ran.
+  if (!split) {
+    out(CONSENT_TEXT);
+    out("");
+  }
 
   let label = argValue(args, "--label");
   if (label !== undefined) {
     label = cleanLabel(label);
-  } else if (io.isTTY) {
+  } else if (io.isTTY && !split) {
     const suggested = defaultLabel(env);
     const typed = await ask(`Device label shown on your reports page [${suggested}]: `, io);
     label = cleanLabel(typed) || suggested;
@@ -160,13 +211,50 @@ export async function runConnect(args, io) {
   if (args.includes("--open")) {
     if (!openUrl(link)) out("Could not open a browser. Open the link yourself.");
   }
-  out("Waiting for you to approve...");
 
-  let intervalMs = Math.max(200, Number(b.intervalSec ?? 5) * 1000);
-  const deadline = Date.now() + Math.max(1, Number(b.expiresInSec ?? 600)) * 1000;
-  while (Date.now() < deadline) {
+  const pending = {
+    endpoint,
+    deviceCode: b.deviceCode,
+    label,
+    intervalMs: Math.max(200, Number(b.intervalSec ?? 5) * 1000),
+    expiresAtMs: Date.now() + Math.max(1, Number(b.expiresInSec ?? 600)) * 1000,
+  };
+  if (split) {
+    writeAtomic(pendingPath(env), JSON.stringify(pending) + "\n", 0o600);
+    out("After you press Approve, finish with: aieds connect --finish");
+    return 0;
+  }
+  return waitForApproval(pending, io, out, env, sleepImpl);
+}
+
+async function finishConnect(io, out, env, sleepImpl) {
+  const pending = loadPending(env);
+  if (pending === undefined) {
+    out("No sign-in is waiting. Start one with: aieds connect --start");
+    return 1;
+  }
+  try {
+    if (endpointProblem(pending.endpoint) !== null) {
+      out("The waiting sign-in names an endpoint that is not allowed. Nothing was connected.");
+      return 2;
+    }
+    if (Date.now() >= pending.expiresAtMs) {
+      out("The code expired. Run `aieds connect` again.");
+      return 1;
+    }
+    return await waitForApproval(pending, io, out, env, sleepImpl);
+  } finally {
+    clearPending(env);
+  }
+}
+
+async function waitForApproval(pending, io, out, env, sleepImpl) {
+  const { endpoint, deviceCode, label } = pending;
+  out("Waiting for you to approve...");
+  let intervalMs = pending.intervalMs;
+  while (Date.now() < pending.expiresAtMs) {
     await sleepImpl(intervalMs);
-    const r = await pollDevice({ endpoint, deviceCode: b.deviceCode, fetchImpl: io.fetchImpl });
+    const r = await pollDevice({ endpoint, deviceCode, fetchImpl: io.fetchImpl });
     const status = r.body.status;
     if (r.status === 200 && status === "approved" && typeof r.body.token === "string") {
       saveConnection(
@@ -219,7 +307,7 @@ export async function runDisconnect(args, io) {
   clearConnection(env);
   out(revoked ? "Disconnected. This device's token was revoked and deleted." : "Disconnected on this device. The token file is deleted.");
   if (!revoked) {
-    out("The server could not be reached, so the token may still be listed on knightly.engineering/reports. Revoke it there.");
+    out("The server could not be reached, so the token may still be listed on randomknights.ai/reports. Revoke it there.");
   }
   if (queued > 0) out(`${queued} queued receipt(s) were deleted without being sent.`);
   out("Run `aieds connect` to link again.");
