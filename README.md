@@ -764,12 +764,12 @@ full terms.
 
 <!-- DEVELOPMENT BADGES -->
 
-[ForDevs]: https://forthebadge.com/images/badges/built-by-developers.svg
-[ForDevs-url]: https://forthebadge.com
-[ForQAs]: https://forthebadge.com/api/badges/generate?panels=2&primaryLabel=TESTED+BY&secondaryLabel=ENGINEERS&primaryBGColor=%23ff4124&secondaryBGColor=%23faafa5&primaryTextColor=%23FFFFFF&primaryFontSize=12&primaryFontWeight=600&primaryLetterSpacing=2&primaryFontFamily=Roboto&primaryTextTransform=uppercase&secondaryTextColor=%23FFFFFF&secondaryFontSize=12&secondaryFontWeight=900&secondaryLetterSpacing=2&secondaryFontFamily=Montserrat&secondaryTextTransform=uppercase&secondaryIcon=testinglibrary&secondaryIconColor=%23FFFFFF&secondaryIconSize=16&secondaryIconPosition=right
-[ForQAs-url]: https://forthebadge.com
-[ForScience]: https://forthebadge.com/images/badges/built-with-science.svg
-[ForScience-url]: https://forthebadge.com
+[ForDevs]: https://img.shields.io/badge/BUILT%20BY-DEVELOPERS%20%3C%2F%3E-d15d27?style=for-the-badge&labelColor=e36d25
+[ForDevs-url]: https://shields.io
+[ForQAs]: https://img.shields.io/badge/TESTED%20BY-ENGINEERS-faafa5?style=for-the-badge&labelColor=ff4124&logo=testinglibrary&logoColor=white
+[ForQAs-url]: https://shields.io
+[ForScience]: https://img.shields.io/badge/BUILT%20WITH-SCIENCE-d15d27?style=for-the-badge&labelColor=e36d25
+[ForScience-url]: https://shields.io
 [JavaScript]: https://img.shields.io/badge/JavaScript-e5bec8?style=for-the-badge&logo=javascript&logoColor=white
 [JavaScript-url]: https://www.javascript.com/
 [Node.js]: https://img.shields.io/badge/Node.js-e5bec8?style=for-the-badge&logo=node.js&logoColor=white
