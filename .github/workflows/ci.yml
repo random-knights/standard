@@ -58,6 +58,18 @@ jobs:
       - name: Unit tests
         run: cd mcp && npm test
 
+      # The hosted (Cloudflare Workers) build of the same server: bundle it the
+      # way a deploy would, with no account and nothing sent. Deploys are manual.
+      # Wrangler needs Node 22.12 or newer; the steps above stay on Node 20.
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Bundle the hosted Worker (dry run, no deploy)
+        env:
+          WRANGLER_SEND_METRICS: "false"
+        run: cd mcp/worker && npm ci && npx wrangler deploy --dry-run --outdir dist
+
       # The "what a real response looks like" examples in the root README, the
       # plugin README and docs/examples: the plugin CLI is rerun on a committed
       # test session and the MCP server just built answers one aieds_estimate
