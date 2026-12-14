@@ -54,6 +54,20 @@ methodology section 2.6.
 
 ## What is new
 
+Plugin 0.9.0:
+
+- **Connect from Claude Code.** `/random-knights:aieds-connect` shows what is
+  sent, asks you, then opens the sign-in link. No terminal and no npx. Nothing
+  is sent and no sign-in starts unless you say yes.
+- **One note, once.** The first receipt on a computer that is not connected
+  ends with one line saying how to connect. It does not show again, and never
+  with `AIEDS_SYNC=off`. No new file: the account total file is the mark.
+- **One choice.** The community totals are hidden until their service is
+  live: `aieds contribute on` against production says they are not available
+  yet and stops before the consent text, and `contribute` is gone from the
+  usage line. Reports now point at randomknights.ai/reports. No receipt,
+  figure or rounding change.
+
 Plugin 0.8.1:
 
 - **The reset asks first.** `/random-knights:aieds-account-reset` now shows
@@ -265,6 +279,7 @@ Two commands show more, on demand:
 | `/random-knights:aieds-explain` | The formulas, the constants and the source of every coefficient, read from the bundled library, then this session's receipt unrounded: both counts (cache reads charged and cache reads free), the water range, the full token counts and the three disclaimers. |
 | `/random-knights:aieds-account` | Your account total on this computer. |
 | `/random-knights:aieds-account-reset` | Shows your account total and asks before it starts it again from zero. |
+| `/random-knights:aieds-connect` | Shows what connecting sends, asks you, then signs this computer in to your reports page. See [Send receipts to your account](#send-receipts-to-your-account). |
 
 ## What is measured
 
@@ -321,7 +336,7 @@ Until you run `aieds connect` or `aieds contribute on`:
 - Prompt and response text are never stored, printed, logged or sent.
 
 After you run `aieds connect`, and only then, each response's receipt goes to
-your own account on knightly.engineering. Exactly these allowlisted numbers and
+your own account at randomknights.ai/reports. Exactly these allowlisted numbers and
 names are sent per response, and nothing else:
 
 ```text
@@ -347,16 +362,40 @@ client checks every receipt against this list before it queues it, and the
 service rejects any other field by name.
 
 It is off with `aieds disconnect`, off for one run with `AIEDS_SYNC=off`, and
-the data you sent can be deleted on knightly.engineering/reports. See
+the data you sent can be deleted on randomknights.ai/reports. See
 [Send receipts to your account](#send-receipts-to-your-account).
 
 ## Send receipts to your account
 
-This is optional. It needs a free sign-in at knightly.engineering/reports.
+This is optional. It needs a free sign-in at randomknights.ai/reports.
+
+In Claude Code, run `/random-knights:aieds-connect`. It prints the consent text
+below and whether this computer is already connected, with no network call,
+then asks you. Only on a yes does it ask the service for a code, open the
+link and wait while you press Approve. In a terminal:
 
 ```bash
 npx @randomknights/aieds connect
 ```
+
+### Add another computer
+
+On any other computer (a work laptop, a second desk), one command adds its
+numbers. It needs only Node, not the plugin, and nothing is signed in on that
+computer:
+
+```bash
+npx @randomknights/aieds add-pc
+```
+
+It reads the Claude Code, Codex and Grok Build session files already on that
+computer (they exist whatever hook a repository runs), shows the totals and one
+response exactly as it would be sent, and asks. On a yes it prints a link and a
+code: press Approve on your phone or any computer where you are signed in. Run
+it again later and it sends only what is new; a response the hook already sent
+is never counted twice. `--preview` shows everything and sends nothing. `--yes`
+skips the question for a tool that cannot answer one. Undo with
+`npx @randomknights/aieds disconnect`.
 
 `connect` prints what will be sent (the consent text) before it does anything,
 asks the service for a one-time code, prints a link, and waits while you open
@@ -377,6 +416,9 @@ folder somewhere else.
 | Command | What it does |
 | ------- | ------------ |
 | `aieds connect [--label <text>] [--open]` | Device-code sign-in (above). |
+| `aieds connect --consent` | Prints the consent text and whether this computer is connected. No network call, no file. |
+| `aieds connect --start [--open]` then `aieds connect --finish` | The same sign-in in two steps, for tools that show a command's output only when it ends. `--start` prints the link and keeps the pending sign-in in `connect-pending.json` (mode 0600); `--finish` waits for the approval and deletes that file whatever happens. |
+| `aieds add-pc [--preview] [--yes] [--label <text>]` | Adds this computer's past sessions to your account (above). Connects it first if needed. |
 | `aieds status` | Whether this device is connected, how many receipts wait, the counters, the last problem. Never prints the token. |
 | `aieds flush` | Send the queue now. |
 | `aieds disconnect` | Revoke this device's token, delete the token file and the queue. |
@@ -395,6 +437,12 @@ the same turn is counted once. The older local log below is a running session
 total and is not what is sent.
 
 ## Contribute to the community totals
+
+Hidden until the community service is live: `aieds contribute on` against
+production prints "Community totals are not available yet. Nothing was turned
+on." and stops before the consent text. `--staging` and `AIEDS_COMMUNITY_URL`
+still work, for testing. The rest of this section describes the feature as it
+will work once the service is announced.
 
 This is optional and off by default. It is separate from `aieds connect`: its
 own consent, its own token file (`contribute.json`), its own commands. It needs

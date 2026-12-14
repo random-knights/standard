@@ -81,7 +81,7 @@ node plugins/random-knights/scripts/aieds.mjs receipt --transcript plugins/rando
   "confidence": "low",
   "provenance": "class-estimated",
   "methodologyVersion": "2.5.1",
-  "source": "aieds-cli 0.8.1",
+  "source": "aieds-cli 0.9.0",
   "generatedAt": "2026-11-30T15:26:28.343Z",
   "water": {
     "waterL": 3.02881104,

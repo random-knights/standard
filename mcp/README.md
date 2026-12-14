@@ -104,7 +104,8 @@ AiEDs disclosures are **self-attested** - this tool checks schema conformance on
 
 ## Hosted (Streamable HTTP)
 
-[worker/](worker/) runs the same tools on Cloudflare Workers at `/mcp`:
+[worker/](worker/) runs the same tools on Cloudflare Workers at
+`https://mcp.randomknights.ai/mcp`:
 stateless, no sign-in, nothing stored, 64 KB request cap. It has
 `aieds_receipt`, `aieds_estimate` and `aieds_factors`; `aieds_disclose` stays
 stdio only because Workers cannot compile the schema at run time.

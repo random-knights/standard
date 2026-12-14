@@ -8,6 +8,11 @@ compatibility_date = "2026-12-01"
 workers_dev = true
 send_metrics = false
 
+# The public address. randomknights.ai is a zone in the same Cloudflare account,
+# so deploy creates the DNS record and certificate for this name itself. The
+# workers.dev address stays on as a fallback.
+routes = [{ pattern = "mcp.randomknights.ai", custom_domain = true }]
+
 # Nothing about a request is kept: no request logs, no traces.
 [observability]
 enabled = false
@@ -16,6 +21,3 @@ enabled = false
 # it from the bundle instead (src/fs-shim.js).
 [alias]
 "node:fs" = "./src/fs-shim.js"
-
-# The custom domain goes here once the owner says go, for example:
-# routes = [{ pattern = "mcp.randomknights.ai", custom_domain = true }]

@@ -166,6 +166,27 @@ async function loadSync() {
   return { receipts, flow };
 }
 
+/** True when AIEDS_SYNC switches the receipts sync off. Never throws. */
+async function syncSwitchedOff(env) {
+  try {
+    const store = await import("./store.mjs");
+    return store.syncDisabled(env);
+  } catch {
+    return true;
+  }
+}
+
+/** True when the local account file exists. Never throws. */
+async function accountFileExists(env) {
+  try {
+    const store = await import("./store.mjs");
+    const { existsSync } = await import("node:fs");
+    return existsSync(store.accountPath(env));
+  } catch {
+    return false;
+  }
+}
+
 /**
  * The account total with this session in it: { counted, sessions, since, linked }.
  * With write, the session's total is recorded in the local account file (see
@@ -354,12 +375,15 @@ async function runHook(hostArg, env = process.env) {
   const sessionId = input.session_id ?? input.sessionId ?? sessionIdFromPath(transcriptPath);
   // The local account total is updated before the receipt is printed, so the
   // account line already includes this response.
+  const hadAccount = await accountFileExists(env);
   const account = await accountFor(parsed, receipt, sessionId, env, { write: true });
-  process.stdout.write(
-    JSON.stringify({
-      systemMessage: core.formatReceipt(receipt, account, core.hookColorMode(env, hostOf(parsed))),
-    }) + "\n",
-  );
+  let message = core.formatReceipt(receipt, account, core.hookColorMode(env, hostOf(parsed)));
+  // The first receipt on this computer (the account file did not exist and now
+  // does) says once how to connect. No extra file: the account file is the mark.
+  if (!hadAccount && account !== undefined && !account.linked && !(await syncSwitchedOff(env)) && (await accountFileExists(env))) {
+    message += `\n${core.connectHint(hostOf(parsed))}`;
+  }
+  process.stdout.write(JSON.stringify({ systemMessage: message }) + "\n");
 
   // After the receipt is out: the optional log and the optional sync. Both are
   // best effort and bounded; neither can change what the host already showed.
@@ -728,10 +752,10 @@ async function runUsage(args, env = process.env) {
 }
 
 const USAGE =
-  "usage: aieds hook [host] | connect | disconnect | status | flush | install <host> | " +
+  "usage: aieds hook [host] | add-pc [--preview] [--yes] | connect | disconnect | status | flush | install <host> | " +
   "receipt [--session <id> | --transcript <file> | --last grok] [--json] | explain [--session <id>] [--json] | " +
   "account [reset] [--json] | " +
-  "ollama | chat-completion | usage | contribute on|off|status|preview|submit|delete";
+  "ollama | chat-completion | usage";
 
 /** The file the user ran (the bin, or the plugin script), symlinks resolved. */
 function entryPath() {
@@ -827,6 +851,11 @@ export async function main() {
     process.exitCode = await run(rest, commandIo(env));
     return;
   }
+  if (mode === "add-pc") {
+    const a = await import("./addpc.mjs");
+    process.exitCode = await a.runAddPc(rest, commandIo(env));
+    return;
+  }
   if (mode === "contribute") {
     const c = await import("./contribute.mjs");
     process.exitCode = await c.runContribute(rest, commandIo(env));
@@ -839,7 +868,7 @@ export async function main() {
   }
   if (mode === "--version" || mode === "-v" || mode === "version") {
     const s = await import("./syncclient.mjs");
-    console.log(s.CLIENT_VERSION);
+    console.log(s.displayVersion());
     return;
   }
   console.log(USAGE);

@@ -20,7 +20,7 @@ import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
 import { disclosureFromResponse } from "../vendor/lib/dist/index.js";
-import { formatReceipt, parseSession, receiptFor } from "../scripts/core.mjs";
+import { connectHint, formatReceipt, parseSession, receiptFor } from "../scripts/core.mjs";
 import { plainEnv, scopeLines } from "./helpers.mjs";
 import {
   TESTED_HOSTS,
@@ -176,7 +176,8 @@ test("grok hook: camelCase and snake_case fields both work", async () => {
     prompt_id: "prompt-B",
     reason: "end_turn",
   });
-  assert.equal(JSON.parse(snake.stdout).systemMessage, text);
+  // The first run carried the one-time connect note; the second does not.
+  assert.equal(`${JSON.parse(snake.stdout).systemMessage}\n${connectHint("grok")}`, text);
 });
 
 test("grok hook: the session-end Stop (reason shutdown) gets no receipt", async () => {

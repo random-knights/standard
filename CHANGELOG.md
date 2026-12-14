@@ -34,6 +34,23 @@ the commit history. Numbers in parentheses are pull requests.
   stays stdio only. CI bundles it with a dry run on Node 22 (Wrangler needs
   22.12 or newer); nothing deploys from CI.
 
+- `aieds add-pc` adds another computer to your account with only
+  `npx @randomknights/aieds add-pc`: no plugin, no sign-in on that computer. It
+  reads the Claude Code, Codex and Grok Build session files there, shows the
+  totals and one receipt exactly as sent, asks, signs in by a code you approve
+  on any signed-in device, and sends only allowlisted numbers. Same receipt ids
+  as the hook, so nothing counts twice; a re-run sends only what is new.
+
+- Plugin 0.9.0: `/random-knights:aieds-connect` connects a computer to your
+  reports page from inside Claude Code. It shows the consent text and asks
+  first, then signs in with `aieds connect --start` and `--finish`, the
+  existing device-code flow split in two for tools that show output only when
+  a command ends. The first receipt on a computer that is not connected ends
+  with a one-time line on how to connect. The community totals are hidden
+  until their service is live: `aieds contribute on` against production says
+  they are not available yet. The connect consent text and the disconnect
+  message point at randomknights.ai/reports instead of the archived
+  knightly.engineering. No figure, coefficient or rounding rule changes.
 - Plugin 0.8.1: `/random-knights:aieds-account-reset` shows the account total
   and asks before it resets it; it no longer resets as soon as it loads. The
   `aieds account reset` command is unchanged. The marketplace entry now names
@@ -98,6 +115,10 @@ the commit history. Numbers in parentheses are pull requests.
 
 ### Fixed
 
+- `npx @randomknights/aieds status`, `contribute status` and `--version` now
+  print the npm package's version (2.5.2) instead of the plugin client version
+  (0.8.0) it was built from. The server and each record's `source` still get
+  the client version.
 - Plugin: `aieds receipt --last grok` stopped with an error before it read
   the session. It now reads the newest Grok Build session again.
 

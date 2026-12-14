@@ -42,6 +42,19 @@ export const CONSENT_TEXT_SHA256 = "211a454a8ed56f1fd4a664bdd58f6b5cc8da7b9aeff8
 export const PRODUCTION_ENDPOINT = "https://us-central1-randomknights-xyz.cloudfunctions.net";
 export const STAGING_ENDPOINT = "https://us-central1-randomknights-abc.cloudfunctions.net";
 
+/**
+ * The community service is not live in production yet. Until it is, `contribute
+ * on` against production says so and stops before the consent text, so a new
+ * user is offered one choice (`aieds connect`). Staging and a named
+ * AIEDS_COMMUNITY_URL still work. Flip this when the service is announced.
+ */
+export const COMMUNITY_LIVE = false;
+
+/** True when `contribute on` should stop: production chosen and the service not live. */
+export function communityHidden(endpoint) {
+  return !COMMUNITY_LIVE && endpoint === PRODUCTION_ENDPOINT;
+}
+
 export const COMMUNITY_SCHEMA = "rk-community/1";
 export const MAX_BUCKETS_PER_REQUEST = 50;
 /** The service accepts a day up to this many days after it. */

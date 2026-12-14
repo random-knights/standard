@@ -521,6 +521,18 @@ function segText(line) {
   return line.map((s) => s.text).join("");
 }
 
+/**
+ * The one-time note under the first receipt on a computer that is not
+ * connected: how to send receipts to your own reports page. Plain text.
+ */
+export function connectHint(host) {
+  const how =
+    host === "claude"
+      ? "run /random-knights:aieds-connect"
+      : "run `npx @randomknights/aieds connect` in a terminal";
+  return `Your numbers stay on this computer. To send them to your reports page, ${how}. This note shows once.`;
+}
+
 /** The account line's name: "your account" only once an account is linked. */
 export function accountName(linked) {
   return linked ? "your account" : "your account on this computer";

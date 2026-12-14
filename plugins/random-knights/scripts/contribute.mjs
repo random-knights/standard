@@ -12,6 +12,7 @@ import {
   CONSENT_VERSION,
   callApi,
   chooseEndpoint,
+  communityHidden,
   buildUploads,
   clearContribute,
   clearContributeQueue,
@@ -26,7 +27,7 @@ import {
   submitQueue,
 } from "./contributeflow.mjs";
 import { paths } from "./store.mjs";
-import { CLIENT_NAME, CLIENT_VERSION, endpointProblem } from "./syncclient.mjs";
+import { CLIENT_NAME, CLIENT_VERSION, displayVersion, endpointProblem } from "./syncclient.mjs";
 
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
@@ -108,6 +109,11 @@ async function runOn(args, io) {
   if (existing?.enabled) {
     out("Contributing is already ON.");
     return runStatus([], io, { network: false });
+  }
+
+  if (communityHidden(chooseEndpoint(args, env))) {
+    out("Community totals are not available yet. Nothing was turned on.");
+    return 0;
   }
 
   if (args.includes("--yes")) {
@@ -238,7 +244,7 @@ async function runStatus(args, io, { network = true } = {}) {
   const conn = loadContribute(env);
   const state = loadCState(env);
   const q = queueSummary(env, nowMs);
-  out(`aieds ${CLIENT_VERSION}`);
+  out(`aieds ${displayVersion()}`);
   if (contributeDisabled(env)) out("Contributing is switched off for this process (AIEDS_CONTRIBUTE).");
   if (conn === undefined) {
     out("Contributing: OFF. Nothing leaves this computer. Run `aieds contribute on` to read the consent text and decide.");
