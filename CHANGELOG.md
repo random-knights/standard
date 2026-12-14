@@ -20,6 +20,11 @@ the commit history. Numbers in parentheses are pull requests.
 
 ### Added
 
+- Install commands for Claude Code and Codex read `random-knights/standard`
+  (lowercase) in the READMEs, the install table and `aieds install`. GitHub
+  matches the owner and repository names in any case, and the marketplace name
+  stays `standard`, so the install step is unchanged. Grok Build's pair stays
+  as tested on 1.0.50 until it is rerun in lowercase.
 - `aieds add-pc` adds another computer to your account with only
   `npx @randomknights/aieds add-pc`: no plugin, no sign-in on that computer. It
   reads the Claude Code, Codex and Grok Build session files there, shows the

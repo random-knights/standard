@@ -16,7 +16,7 @@ import { dirname, isAbsolute, join, resolve } from "node:path";
 
 import { copilotHome } from "./hosts/copilot.mjs";
 
-export const MARKETPLACE = "Random-Knights/Standard";
+export const MARKETPLACE = "random-knights/standard";
 const HOOK_MARK = "hook copilot";
 const NPX_COMMAND = "npx --yes @randomknights/aieds hook copilot";
 

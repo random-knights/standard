@@ -20,8 +20,8 @@ table as the plugin README, generated from `data/install-providers.json`):
 
 | Tool | Status | Tested version | Receipt | Fixture | Install |
 | ---- | ------ | -------------- | ------- | ------- | ------- |
-| Claude Code | Verified | 2.1.302 | automatic, under each reply | `session-tool-turns.jsonl` (shape only) | `claude plugin marketplace add Random-Knights/Standard`<br>`claude plugin install random-knights@standard` |
-| Codex CLI | Verified | 0.162.1 | automatic, shown as a hook line in the interactive UI | `codex-real-0.162.1.jsonl` (real numbers) | `codex plugin marketplace add Random-Knights/Standard`<br>`codex plugin add random-knights@standard` |
+| Claude Code | Verified | 2.1.302 | automatic, under each reply | `session-tool-turns.jsonl` (shape only) | `claude plugin marketplace add random-knights/standard`<br>`claude plugin install random-knights@standard` |
+| Codex CLI | Verified | 0.162.1 | automatic, shown as a hook line in the interactive UI | `codex-real-0.162.1.jsonl` (real numbers) | `codex plugin marketplace add random-knights/standard`<br>`codex plugin add random-knights@standard` |
 | Ollama | Verified | 0.40.4 | printed by the command, for one chat call | `ollama-stream.ndjson` (real numbers) | `npx @randomknights/aieds ollama --model <name> "<prompt>"` |
 | Grok Build | On demand | 1.0.50 | on demand, after the session | `grok-real-1.0.50.jsonl` (real numbers) | `grok plugin marketplace add Random-Knights/Standard`<br>`grok plugin install random-knights@Standard --trust`<br>`npx @randomknights/aieds receipt --last grok` |
 | Copilot CLI | Numbers verified, live hook not yet run | 1.0.100 | automatic, printed by the agentStop hook | `copilot-usage-real.jsonl` (real numbers) | `npx @randomknights/aieds install copilot` |
