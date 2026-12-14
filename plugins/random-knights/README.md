@@ -419,6 +419,7 @@ folder somewhere else.
 | `aieds connect --consent` | Prints the consent text and whether this computer is connected. No network call, no file. |
 | `aieds connect --start [--open]` then `aieds connect --finish` | The same sign-in in two steps, for tools that show a command's output only when it ends. `--start` prints the link and keeps the pending sign-in in `connect-pending.json` (mode 0600); `--finish` waits for the approval and deletes that file whatever happens. |
 | `aieds add-pc [--preview] [--yes] [--label <text>]` | Adds this computer's past sessions to your account (above). Connects it first if needed. |
+| `aieds plug find` / `aieds plug log [--ip <address>] [--name <plug name>] [--out <file>]` / `aieds plug summary [--in <file>] [--from <time>] [--to <time>]` | Measured wall power from a Shelly Gen2+ smart plug on your home network: finds it, saves one reading a second to a CSV on this computer, and sums the energy of one run (total and above idle) to set beside its receipt. Talks only to the plug; nothing is sent. |
 | `aieds status` | Whether this device is connected, how many receipts wait, the counters, the last problem. Never prints the token. |
 | `aieds flush` | Send the queue now. |
 | `aieds disconnect` | Revoke this device's token, delete the token file and the queue. |

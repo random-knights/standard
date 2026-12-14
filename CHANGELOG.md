@@ -20,6 +20,12 @@ the commit history. Numbers in parentheses are pull requests.
 
 ### Added
 
+- `aieds plug`: measured wall power from a Shelly Gen2+ smart plug (for
+  example the Shelly Plug US Gen4). `find` lists the plugs on the home
+  network, `log` saves one reading a second to a local CSV, and `summary`
+  gives the energy of one run, total and above idle, to set beside its AiEDs
+  receipt. It talks only to the plug's local RPC; nothing is sent. No factor
+  or methodology change.
 - Install commands for Claude Code and Codex read `random-knights/standard`
   (lowercase) in the READMEs, the install table and `aieds install`. GitHub
   matches the owner and repository names in any case, and the marketplace name

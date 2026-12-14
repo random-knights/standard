@@ -48,6 +48,7 @@ const EXPECTED = {
     "src/cli/hosts/grok.mjs",
     "src/cli/hosts/util.mjs",
     "src/cli/install.mjs",
+    "src/cli/plug.mjs",
     "src/cli/receipts.mjs",
     "src/cli/store.mjs",
     "src/cli/syncclient.mjs",
