@@ -196,10 +196,10 @@ test("install claude and codex: print the exact commands and change nothing", as
   const dir = tmpDir();
   const env = hermeticEnv(dir);
   const claude = await runCli(["install", "claude"], { env: { ...env, PATH: "" } });
-  assert.match(claude.stdout, /claude plugin marketplace add Random-Knights\/Standard/);
+  assert.match(claude.stdout, /claude plugin marketplace add random-knights\/standard/);
   assert.match(claude.stdout, /claude plugin install random-knights@standard/);
   const codex = await runCli(["install", "codex"], { env: { ...env, PATH: "" } });
-  assert.match(codex.stdout, /codex plugin marketplace add Random-Knights\/Standard/);
+  assert.match(codex.stdout, /codex plugin marketplace add random-knights\/standard/);
   assert.match(codex.stdout, /codex plugin add random-knights@standard/);
   assert.match(codex.stdout, /\/hooks/);
   assert.match(codex.stdout, /codex exec/);

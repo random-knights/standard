@@ -16,7 +16,7 @@
       "fixtureKind": "shape-only",
       "receipt": "automatic, under each reply",
       "install": [
-        "claude plugin marketplace add Random-Knights/Standard",
+        "claude plugin marketplace add random-knights/standard",
         "claude plugin install random-knights@standard"
       ],
       "note": "Run on Claude Code 2.1.302 on Windows. The committed fixture carries the transcript's shape and counters with the text removed; a fixture of real numbers is still to be added."
@@ -30,7 +30,7 @@
       "fixtureKind": "real-numbers",
       "receipt": "automatic, shown as a hook line in the interactive UI",
       "install": [
-        "codex plugin marketplace add Random-Knights/Standard",
+        "codex plugin marketplace add random-knights/standard",
         "codex plugin add random-knights@standard"
       ],
       "note": "Then run /hooks once inside Codex and trust its hook, the Stop receipt (again after each plugin update). `codex exec` runs the hook but prints nothing; synced receipts are still sent. Also ran on 0.163.0."

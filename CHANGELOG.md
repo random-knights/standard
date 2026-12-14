@@ -20,6 +20,11 @@ the commit history. Numbers in parentheses are pull requests.
 
 ### Added
 
+- Install commands for Claude Code and Codex read `random-knights/standard`
+  (lowercase) in the READMEs, the install table and `aieds install`. GitHub
+  matches the owner and repository names in any case, and the marketplace name
+  stays `standard`, so the install step is unchanged. Grok Build's pair stays
+  as tested on 1.0.50 until it is rerun in lowercase.
 - MCP server: new `aieds_receipt` tool. Give it the model and the token counts
   and it returns the same per-model receipt the plugin prints (energy, CO2e,
   water, tree-time). The counts are marked as the assistant's own estimate
