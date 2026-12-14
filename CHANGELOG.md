@@ -20,6 +20,20 @@ the commit history. Numbers in parentheses are pull requests.
 
 ### Added
 
+- MCP server: new `aieds_receipt` tool. Give it the model and the token counts
+  and it returns the same per-model receipt the plugin prints (energy, CO2e,
+  water, tree-time). The counts are marked as the assistant's own estimate
+  unless the caller says they were reported. `aieds_estimate` now points a
+  known model to `aieds_receipt`, since its token path is the coarse 2.3
+  fallback and reads about 10x higher than the per-model figure. No factor or
+  methodology change; the server code is split into `server.ts` so a second
+  entry can share it.
+- `mcp/worker`: a hosted build of the MCP server for Cloudflare Workers
+  (Streamable HTTP at `/mcp`, stateless, no sign-in, nothing stored). It has
+  `aieds_receipt`, `aieds_estimate` and `aieds_factors`; `aieds_disclose`
+  stays stdio only. CI bundles it with a dry run on Node 22 (Wrangler needs
+  22.12 or newer); nothing deploys from CI.
+
 - `aieds add-pc` adds another computer to your account with only
   `npx @randomknights/aieds add-pc`: no plugin, no sign-in on that computer. It
   reads the Claude Code, Codex and Grok Build session files there, shows the

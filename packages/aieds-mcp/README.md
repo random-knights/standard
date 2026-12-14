@@ -29,6 +29,7 @@ Node.js 20 or newer is needed.
 
 ## Tools
 
+- **`aieds_receipt`**: the model and the token counts in, one response's energy, CO2e, water and tree-time out, priced per model the same way as the Random Knights plugin, with a ready receipt text. Counts are marked as the assistant's own estimate unless you pass `tokenSource: "reported"`.
 - **`aieds_estimate`**: compute metrics in (`gpuSeconds` with a hardware key, or `flops`, or `tokens` with a model scale), energy in kWh and carbon in gCO2e out, with the confidence the input path earns and the grid intensity used. For inference it adds a modeled water estimate with a low to high range.
 - **`aieds_factors`**: the factor tables the estimate uses: hardware power draw, grid carbon intensity by region, token energy proxies and the J/TFLOP constant.
 - **`aieds_disclose`**: checks a disclosure record against the AiEDs JSON Schema (draft 2020-12) and returns `{ conforms, errors, methodologyBadge }`.
@@ -37,7 +38,7 @@ AiEDs disclosures are self-attested. `aieds_disclose` checks schema conformance 
 
 ## What this server is not
 
-It is not a receipt source. An MCP server never sees the host conversation's token usage, so it cannot print a receipt for a Claude Code, Codex, Grok Build or Copilot CLI response. Those come from the `aieds` command in [@randomknights/aieds](https://www.npmjs.com/package/@randomknights/aieds) and the Random Knights plugin.
+It is not an automatic receipt source. An MCP server never sees the host conversation's token usage, so it cannot print a receipt under every Claude Code, Codex, Grok Build or Copilot CLI response; `aieds_receipt` gives one on ask, from the counts the assistant passes in. Those come from the `aieds` command in [@randomknights/aieds](https://www.npmjs.com/package/@randomknights/aieds) and the Random Knights plugin.
 
 ## Links
 
