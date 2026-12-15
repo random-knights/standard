@@ -26,6 +26,10 @@ the commit history. Numbers in parentheses are pull requests.
   gives the energy of one run, total and above idle, to set beside its AiEDs
   receipt. It talks only to the plug's local RPC; nothing is sent. No factor
   or methodology change.
+- `aieds plug bench`: runs one Ollama prompt several times per model (default
+  5) and saves each run's energy above the model's loaded idle, measured at the
+  wall, beside the AiEDs estimate for the same tokens. This collects the data a
+  measured-device entry needs; it adds no figure to the factor table.
 - Install commands for Claude Code and Codex read `random-knights/standard`
   (lowercase) in the READMEs, the install table and `aieds install`. GitHub
   matches the owner and repository names in any case, and the marketplace name

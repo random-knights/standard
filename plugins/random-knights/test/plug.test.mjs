@@ -1,9 +1,26 @@
 // `aieds plug`: reads a Shelly plug on the home network and sums a run's energy.
 import assert from "node:assert/strict";
+import { mkdtempSync, readFileSync, rmSync } from "node:fs";
 import http from "node:http";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
 import test from "node:test";
 
-import { choosePlug, findPlugs, lanHosts, parseCsv, readPlug, summarize, toRow } from "../scripts/plug.mjs";
+import {
+  bench,
+  benchRow,
+  benchSummary,
+  choosePlug,
+  energyWh,
+  findPlugs,
+  lanHosts,
+  median,
+  parseCsv,
+  readPlug,
+  runPlug,
+  summarize,
+  toRow,
+} from "../scripts/plug.mjs";
 
 function fakePlug() {
   const server = http.createServer((req, res) => {
@@ -66,4 +83,72 @@ test("summarize: energy, energy above idle and peak between two times", () => {
   csv += toRow(new Date(t0 + 3600000), { watts: 150, volts: "", amps: "", totalWh: "" });
   const s = summarize(parseCsv(csv), t0, t0 + 3600000);
   assert.deepEqual(s, { readings: 2, wh: 150, aboveIdleWh: 100, idleW: 50, peakW: 150 });
+});
+
+test("bench: energy above loaded idle per run, beside the estimate", async () => {
+  let busy = false;
+  const rows = await bench(
+    { models: ["m1"], runs: 2, idleSec: 0.3, tailSec: 0.1, cooldownSec: 0, intervalMs: 10 },
+    {
+      read: async () => ({ watts: busy ? 150 : 50 }),
+      chat: async () => {
+        busy = true;
+        await new Promise((r) => setTimeout(r, 300));
+        busy = false;
+        return { inputTokens: 20, outputTokens: 700 };
+      },
+      estimate: (u) => u.outputTokens / 1000,
+    },
+  );
+  assert.equal(rows.length, 2);
+  for (const r of rows) {
+    assert.equal(r.idleW, 50);
+    assert.equal(r.estimateWh, 0.7);
+    // About 100 W above idle for about 0.3 s, so about 0.0083 Wh.
+    assert.ok(r.netWh > 0.006 && r.netWh < 0.011, `net ${r.netWh}`);
+    assert.ok(Math.abs(r.tailWh) < 0.001, `tail ${r.tailWh}`);
+    assert.equal(r.peakW, 150);
+  }
+  assert.match(benchSummary(rows)[0], /^m1: 0\.0\d\d Wh measured \(median of 2/);
+  assert.match(benchRow(rows[0]), /^\d{4}-.*,m1,1,/);
+});
+
+test("energyWh and median", () => {
+  assert.equal(energyWh([{ t: 0, w: 100 }, { t: 3600000, w: 100 }], 0, 3600000), 100);
+  assert.equal(median([3, 1, 2]), 2);
+  assert.equal(median([4, 1, 2, 3]), 2.5);
+});
+
+test("plug bench: one command, a fake plug and a fake Ollama, one CSV row per run", async () => {
+  const plug = await fakePlug();
+  const ollama = http.createServer((req, res) => {
+    let body = "";
+    req.on("data", (c) => (body += c));
+    req.on("end", () => {
+      const { model } = JSON.parse(body);
+      res.end(JSON.stringify({ model, message: { content: "ok" }, done: true, prompt_eval_count: 20, eval_count: 700 }));
+    });
+  });
+  await new Promise((r) => ollama.listen(0, "127.0.0.1", r));
+  const dir = mkdtempSync(join(tmpdir(), "rk plug bench "));
+  const out = join(dir, "bench.csv");
+  let stdout = "";
+  const io = { stdout: { write: (s) => (stdout += s) }, stderr: { write: (s) => (stdout += s) }, env: {} };
+  try {
+    const code = await runPlug(
+      ["bench", "--model", "llama3.2:latest", "--runs", "2", "--ip", `127.0.0.1:${plug.address().port}`,
+        "--host", `http://127.0.0.1:${ollama.address().port}`, "--idle", "0.2", "--tail", "0.1", "--cooldown", "0", "--out", out],
+      io,
+    );
+    assert.equal(code, 0, stdout);
+    const lines = readFileSync(out, "utf8").trim().split("\n");
+    assert.equal(lines.length, 3);
+    assert.match(lines[0], /^time_utc,model,run,/);
+    assert.match(lines[1], /,llama3\.2:latest,1,/);
+    assert.match(stdout, /llama3\.2:latest: .* Wh measured \(median of 2/);
+  } finally {
+    plug.close();
+    ollama.close();
+    rmSync(dir, { recursive: true, force: true });
+  }
 });

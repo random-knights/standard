@@ -6,8 +6,14 @@
 //   aieds plug summary [--from <t>] [--to <t>]
 //                                            energy between two times, and the
 //                                            part above idle, for one AI run
+//   aieds plug bench --model <a,b> [--runs 5]
+//                                            runs the same Ollama prompt
+//                                            several times per model and saves
+//                                            each run's measured energy above
+//                                            idle beside its AiEDs estimate
 //
-// It reads the plug's local RPC (`/rpc/Switch.GetStatus?id=0`) and nothing else.
+// It reads the plug's local RPC (`/rpc/Switch.GetStatus?id=0`) and, for bench,
+// the user's own Ollama endpoint, and nothing else.
 // No cloud, no account, no sign-in. The readings stay in the CSV on this
 // computer; nothing is sent. Compare the summary of a run with the receipt that
 // `aieds receipt` prints for the same run: one is measured at the wall, the
@@ -17,6 +23,9 @@ import { appendFileSync, existsSync, readFileSync, writeFileSync } from "node:fs
 import { networkInterfaces } from "node:os";
 
 const HEADER = "time_utc,watts,volts,amps,total_wh\n";
+const BENCH_HEADER =
+  "time_utc,model,run,seconds,input_tokens,output_tokens,idle_w,avg_w,peak_w,net_wh,tail_wh,aieds_estimate_wh\n";
+const BENCH_PROMPT = "Write 500 words about coral reefs.";
 const PRIVATE_V4 = /^(10|192\.168|172\.(1[6-9]|2\d|3[01]))\./;
 
 function parseArgs(argv) {
@@ -131,6 +140,140 @@ export function choosePlug(plugs, name) {
   };
 }
 
+/** Wh under a list of {t, w} samples (trapezoids), between two times. */
+export function energyWh(samples, fromMs, toMs) {
+  const span = samples.filter((r) => r.t >= fromMs && r.t <= toMs);
+  let wh = 0;
+  for (let i = 1; i < span.length; i++) {
+    wh += ((span[i].w + span[i - 1].w) / 2) * ((span[i].t - span[i - 1].t) / 3600000);
+  }
+  return wh;
+}
+
+export function median(values) {
+  const v = [...values].sort((a, b) => a - b);
+  if (!v.length) return NaN;
+  const m = Math.floor(v.length / 2);
+  return v.length % 2 ? v[m] : (v[m - 1] + v[m]) / 2;
+}
+
+/** Reads the plug every `intervalMs` until stop() is called. */
+function startSampler(read, intervalMs, now) {
+  const samples = [];
+  let running = true;
+  const done = (async () => {
+    while (running) {
+      const started = now();
+      try {
+        const r = await read();
+        samples.push({ t: now(), w: r.watts });
+      } catch {
+        // A missed reading leaves a gap; the trapezoid spans it.
+      }
+      await new Promise((r) => setTimeout(r, Math.max(0, intervalMs - (now() - started))));
+    }
+  })();
+  return {
+    samples,
+    async stop() {
+      running = false;
+      await done;
+      return samples;
+    },
+  };
+}
+
+const wait = (ms) => new Promise((r) => setTimeout(r, ms));
+
+/**
+ * Runs one prompt `runs` times per model and measures each run at the wall.
+ * Per model: one warm-up call loads the model, then the loaded idle draw is
+ * measured, then each run is sampled from its start to `tailSec` after its
+ * end (the power decay after a reply is real energy the request caused). The
+ * net figure is the energy above that model's loaded idle. Whole computer at
+ * the wall: GPU, CPU, memory, fans and power supply losses are all in it.
+ */
+export async function bench(opts, deps) {
+  const {
+    models,
+    runs = 5,
+    prompt = BENCH_PROMPT,
+    idleSec = 60,
+    tailSec = 5,
+    cooldownSec = 15,
+    intervalMs = 500,
+  } = opts;
+  const { read, chat, estimate, now = Date.now, onLine = () => {}, onRow = () => {} } = deps;
+  const rows = [];
+  for (const model of models) {
+    onLine(`${model}: loading the model`);
+    await chat(model, "Say OK.");
+    await wait(cooldownSec * 1000);
+    onLine(`${model}: measuring idle for ${idleSec} s, please leave the computer alone`);
+    const idle = startSampler(read, intervalMs, now);
+    await wait(idleSec * 1000);
+    const idleSamples = await idle.stop();
+    const idleW = idleSamples.length ? idleSamples.reduce((s, r) => s + r.w, 0) / idleSamples.length : 0;
+    for (let run = 1; run <= runs; run++) {
+      const sampler = startSampler(read, intervalMs, now);
+      await wait(intervalMs);
+      const t0 = now();
+      const usage = await chat(model, prompt);
+      const t1 = now();
+      await wait(tailSec * 1000);
+      const t2 = now();
+      const samples = await sampler.stop();
+      const hours = (t2 - t0) / 3600000;
+      const total = energyWh(samples, t0, t2);
+      const tail = energyWh(samples, t1, t2) - idleW * ((t2 - t1) / 3600000);
+      const inWindow = samples.filter((r) => r.t >= t0 && r.t <= t2);
+      const row = {
+        time: new Date(t0).toISOString(),
+        model,
+        run,
+        seconds: (t1 - t0) / 1000,
+        inputTokens: usage.inputTokens,
+        outputTokens: usage.outputTokens,
+        idleW,
+        avgW: hours > 0 ? total / hours : 0,
+        peakW: inWindow.reduce((m, r) => Math.max(m, r.w), 0),
+        netWh: total - idleW * hours,
+        tailWh: tail,
+        estimateWh: estimate({ model, ...usage }),
+      };
+      rows.push(row);
+      onRow(row);
+      onLine(
+        `${model} run ${run}/${runs}: ${row.netWh.toFixed(3)} Wh measured above idle, ` +
+          `${row.estimateWh.toFixed(3)} Wh AiEDs estimate, ${row.seconds.toFixed(1)} s`,
+      );
+      if (run < runs) await wait(cooldownSec * 1000);
+    }
+  }
+  return rows;
+}
+
+export function benchRow(r) {
+  const f = (n) => (Number.isFinite(n) ? Number(n.toFixed(4)) : "");
+  return `${r.time},${r.model},${r.run},${f(r.seconds)},${r.inputTokens},${r.outputTokens},${f(r.idleW)},${f(r.avgW)},${f(r.peakW)},${f(r.netWh)},${f(r.tailWh)},${f(r.estimateWh)}\n`;
+}
+
+/** One line per model: median measured, its range, median estimate. */
+export function benchSummary(rows) {
+  const byModel = new Map();
+  for (const r of rows) byModel.set(r.model, [...(byModel.get(r.model) ?? []), r]);
+  return [...byModel].map(([model, rs]) => {
+    const net = rs.map((r) => r.netWh);
+    const est = median(rs.map((r) => r.estimateWh));
+    const med = median(net);
+    return (
+      `${model}: ${med.toFixed(3)} Wh measured (median of ${rs.length}, ` +
+      `${Math.min(...net).toFixed(3)} to ${Math.max(...net).toFixed(3)}), ` +
+      `${est.toFixed(3)} Wh estimated, measured/estimate ${(med / est).toFixed(2)}`
+    );
+  });
+}
+
 export async function runPlug(argv, io) {
   const out = (s) => io.stdout.write(`${s}\n`);
   const err = (s) => io.stderr.write(`${s}\n`);
@@ -159,6 +302,56 @@ export async function runPlug(argv, io) {
     out(`Energy: ${s.wh.toFixed(3)} Wh`);
     out(`Above idle (${s.idleW.toFixed(1)} W): ${s.aboveIdleWh.toFixed(3)} Wh`);
     out(`Peak: ${s.peakW.toFixed(1)} W`);
+    return 0;
+  }
+
+  if (cmd === "bench") {
+    if (!a.model) {
+      err("Add --model with one or more Ollama model names, comma separated.");
+      return 2;
+    }
+    let ip = a.ip;
+    if (!ip) {
+      out("Looking for the plug on your network...");
+      const pick = choosePlug(await findPlugs(), a.name);
+      if (pick.error) {
+        err(pick.error);
+        return 1;
+      }
+      ip = pick.ip;
+      out(`Found it at ${ip}`);
+    }
+    const { callFromUsage, ollamaChat } = await import("./wrappers.mjs");
+    const { disclose } = await import("./core.mjs");
+    const host = a.host ?? (io.env ?? process.env).OLLAMA_HOST;
+    const file = a.out ?? "bench.csv";
+    if (!existsSync(file)) writeFileSync(file, BENCH_HEADER);
+    const num = (v, d) => (v === undefined || !Number.isFinite(Number(v)) ? d : Number(v));
+    const models = a.model.split(",").map((m) => m.trim()).filter(Boolean);
+    const runs = num(a.runs, 5);
+    out(`Bench: ${models.join(", ")}, ${runs} runs each, results in ${file}. Ctrl+C stops.`);
+    const rows = await bench(
+      {
+        models,
+        runs,
+        prompt: a.prompt,
+        idleSec: num(a.idle, 60),
+        tailSec: num(a.tail, 5),
+        cooldownSec: num(a.cooldown, 15),
+      },
+      {
+        read: () => readPlug(ip),
+        chat: async (model, prompt) => (await ollamaChat({ host, model, prompt })).usage,
+        estimate: (u) => disclose([callFromUsage({ provider: "Ollama", ...u })]).energyWh,
+        onLine: (line) => out(line),
+        onRow: (r) => appendFileSync(file, benchRow(r)),
+      },
+    ).catch((e) => {
+      err(e.message);
+      return undefined;
+    });
+    if (!rows) return 1;
+    for (const line of benchSummary(rows)) out(line);
     return 0;
   }
 
@@ -191,7 +384,8 @@ export async function runPlug(argv, io) {
 
   out(
     "usage: aieds plug find | plug log [--ip <address>] [--name <plug name>] [--out <file>] [--every <ms>] | " +
-      "plug summary [--in <file>] [--from <time>] [--to <time>]",
+      "plug summary [--in <file>] [--from <time>] [--to <time>] | " +
+      "plug bench --model <a,b> [--runs <n>] [--ip <address>] [--out <file>]",
   );
   return cmd === undefined ? 0 : 2;
 }
