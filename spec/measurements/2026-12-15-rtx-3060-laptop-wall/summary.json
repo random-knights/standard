@@ -1,0 +1,63 @@
+{
+  "source": "raw/bench.csv",
+  "computedBy": "harness/summarise.mjs",
+  "models": [
+    {
+      "model": "llama3.2:latest",
+      "runs": 5,
+      "inputTokens": 33,
+      "outputTokensMedian": 734,
+      "secondsMedian": 10.686,
+      "outputTokensPerSecondMedian": 68.8752,
+      "loadedIdleW": 55.7083,
+      "avgWMedian": 94.4945,
+      "peakWMax": 119.8,
+      "netWhMedian": 0.1669,
+      "netWhMin": 0.1547,
+      "netWhMax": 0.1877,
+      "netWhPerMillionOutputTokensMedian": 242.4765,
+      "tailWhMedian": 0.0205,
+      "tailShareOfNetPctMedian": 11.8979,
+      "aiedsEstimateWhMedian": 0.5166,
+      "measuredOverEstimate": 0.32
+    },
+    {
+      "model": "hermes3",
+      "runs": 5,
+      "inputTokens": 17,
+      "outputTokensMedian": 679,
+      "secondsMedian": 29.424,
+      "outputTokensPerSecondMedian": 23.3947,
+      "loadedIdleW": 56.9817,
+      "avgWMedian": 123.9466,
+      "peakWMax": 139,
+      "netWhMedian": 0.6347,
+      "netWhMin": 0.5985,
+      "netWhMax": 0.7629,
+      "netWhPerMillionOutputTokensMedian": 934.757,
+      "tailWhMedian": 0.0347,
+      "tailShareOfNetPctMedian": 5.3748,
+      "aiedsEstimateWhMedian": 0.4755,
+      "measuredOverEstimate": 1.33
+    },
+    {
+      "model": "qwen3:8b",
+      "runs": 5,
+      "inputTokens": 20,
+      "outputTokensMedian": 1268,
+      "secondsMedian": 94.661,
+      "outputTokensPerSecondMedian": 13.3611,
+      "loadedIdleW": 57.8883,
+      "avgWMedian": 108.1752,
+      "peakWMax": 122.5,
+      "netWhMedian": 1.4182,
+      "netWhMin": 1.3159,
+      "netWhMax": 1.666,
+      "netWhPerMillionOutputTokensMedian": 1096.2219,
+      "tailWhMedian": 0.0226,
+      "tailShareOfNetPctMedian": 1.4928,
+      "aiedsEstimateWhMedian": 0.886,
+      "measuredOverEstimate": 1.6
+    }
+  ]
+}

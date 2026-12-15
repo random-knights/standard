@@ -30,6 +30,12 @@ the commit history. Numbers in parentheses are pull requests.
   5) and saves each run's energy above the model's loaded idle, measured at the
   wall, beside the AiEDs estimate for the same tokens. This collects the data a
   measured-device entry needs; it adds no figure to the factor table.
+- Measurement record `spec/measurements/2026-12-15-rtx-3060-laptop-wall/`:
+  whole-PC wall power for 5 runs each of llama3.2:latest, hermes3 and
+  qwen3:8b on an RTX 3060 Laptop GPU, Ollama 0.40.22, with the raw bench CSV
+  and a script that recomputes the summary. Measured over estimate: 0.32,
+  1.33 and 1.60. A record, not a coefficient: no factor, methodology or
+  receipt change.
 - Install commands for Claude Code and Codex read `random-knights/standard`
   (lowercase) in the READMEs, the install table and `aieds install`. GitHub
   matches the owner and repository names in any case, and the marketplace name
