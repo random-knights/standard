@@ -752,7 +752,7 @@ async function runUsage(args, env = process.env) {
 }
 
 const USAGE =
-  "usage: aieds hook [host] | add-pc [--preview] [--yes] | connect | disconnect | status | flush | install <host> | " +
+  "usage: aieds hook [host] | add-pc [--preview] [--yes] | plug find | plug log [--ip <address>] | plug summary | connect | disconnect | status | flush | install <host> | " +
   "receipt [--session <id> | --transcript <file> | --last grok] [--json] | explain [--session <id>] [--json] | " +
   "account [reset] [--json] | " +
   "ollama | chat-completion | usage";
@@ -854,6 +854,11 @@ export async function main() {
   if (mode === "add-pc") {
     const a = await import("./addpc.mjs");
     process.exitCode = await a.runAddPc(rest, commandIo(env));
+    return;
+  }
+  if (mode === "plug") {
+    const p = await import("./plug.mjs");
+    process.exitCode = await p.runPlug(rest, commandIo(env));
     return;
   }
   if (mode === "contribute") {
