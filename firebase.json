@@ -59,6 +59,18 @@
             }
           ]
         }
+      ],
+      "redirects": [
+        {
+          "source": "/aieds/v2/methodology",
+          "destination": "https://randomknights.xyz/aieds/",
+          "type": 301
+        },
+        {
+          "source": "/eplus/v1/methodology",
+          "destination": "https://randomknights.xyz/earth/",
+          "type": 301
+        }
       ]
     },
     {
