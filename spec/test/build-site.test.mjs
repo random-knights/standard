@@ -188,6 +188,17 @@ test("build output is ASCII; family marks are numeric entities, not literals", (
   assert.match(html, /&#7450;k\.xyz/, "the U+1D1A mark must render via entity");
 });
 
+test("every search signal and link names this host and the app's own domain", () => {
+  // The live page kept naming the old domain as its home after the move, so
+  // Google had no reason to list standard.randomknights.ai.
+  const html = files.get("index.html").toString("utf8");
+  assert.ok(html.includes('<link rel="canonical" href="https://standard.randomknights.ai/">'));
+  assert.ok(html.includes('<a class="app-link" href="https://randomknights.ai/">&#7450;k.ai</a>'));
+  for (const name of ["index.html", "sitemap.xml", "robots.txt"]) {
+    assert.doesNotMatch(files.get(name).toString("utf8"), /rand0m\.ai/, name);
+  }
+});
+
 test("one brand name, and its brand character is U+1D1A", () => {
   // Owner decision 2026-09-23: one name per property, on the title, the
   // visible h1 and the installable manifest. Before this the three read
