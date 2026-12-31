@@ -337,7 +337,7 @@ const FAMILY_FOOTER = `<footer class="family-footer">
   &#183;
   <a class="family-link-org" href="https://randomknights.org/">&#7450;k.org</a>
   &#183;
-  <a class="app-link" href="https://rand0m.ai/">rand0m.ai</a>
+  <a class="app-link" href="https://randomknights.ai/">&#7450;k.ai</a>
 </footer>`;
 
 // TEMPORARY NOTICE AT AN OLD ADDRESS. Delete this notice, its entry in
