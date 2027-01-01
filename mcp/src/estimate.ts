@@ -77,7 +77,7 @@ export function estimate(input: EstimateInput): EstimateResult {
     const joules = (compute.flops / 1e12) * JOULES_PER_TFLOP;
     energyKWh = joules / 3_600_000;
     confidence = "low";
-    notes.push(`FLOPs-based estimate uses ${JOULES_PER_TFLOP} J/TFLOP representative factor (FP16/BF16, A100/H100 class).`);
+    notes.push(`FLOPs-based estimate uses ${JOULES_PER_TFLOP} J/TFLOP, a best case (H100 SXM peak with sparsity), so it reads low.`);
   } else if (compute.tokens !== undefined) {
     const scale = compute.modelScale ?? "default";
     const whPerMillion = TOKENS_WH_PER_MILLION[scale] ?? TOKENS_WH_PER_MILLION["default"];

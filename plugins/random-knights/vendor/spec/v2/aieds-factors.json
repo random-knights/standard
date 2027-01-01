@@ -9,17 +9,17 @@
       "unit": "gCO2e/year",
       "methodologySection": "2.5.1",
       "provenance": "class-estimated",
-      "citation": "McPherson, E. G.; van Doorn, N. S.; Peper, P. J. (2016). Urban tree database and allometric equations. Gen. Tech. Rep. PSW-GTR-253. USDA Forest Service, Pacific Southwest Research Station, as surfaced by the EPA Greenhouse Gas Equivalencies Calculator: https://www.epa.gov/energy/greenhouse-gases-equivalencies-calculator-calculations-and-references",
+      "citation": "A chosen comparison unit set just below two public figures: European Commission, 3 Billion Trees, over 22 kg CO2 a year (https://environment.ec.europa.eu/news/mapmytree-new-data-tool-count-planted-trees-europe-2021-12-09_en); USDA (2015), The Power of One Tree, more than 48 pounds, 21.8 kg, credited to the Arbor Day Foundation (https://www.usda.gov/node/18791). Neither shows a method. McPherson et al. (2016) was cited until 2027-01-01; 21 kg was not found in it.",
       "referenceObject": "One mature, healthy, temperate broadleaf or coniferous tree in steady-state growth, sequestering on its own account. NOT mortality-discounted, NOT averaged over juvenile years, NOT a planting-program unit.",
       "publishedRange": {
         "min": 10000,
         "max": 40000,
         "centralTendency": 25000,
         "unit": "gCO2/year",
-        "note": "Single-tree sequestration varies about 4x with species, age, soil, light and climate. Published to show the width of the pin, NOT so an implementation can choose within it. Implementations MUST use value (21000)."
+        "note": "UNSOURCED since 2027-01-01: the only source found for this range is a tree-planting company, which methodology section 2.5.1 rules out. Kept until a sourced range replaces it. Implementations MUST use value (21000)."
       },
       "notComparableTo": "Per-tree-PLANTED figures such as the EPA calculator's 0.060 metric tons CO2/tree/year, which is about 3x this value because it is a different object: a 10-year horizon, a 59 percent survival discount, and an 11/89 coniferous/deciduous weighting. MUST NOT be substituted. Tree-Time MUST NOT be presented as a number of trees to plant; that is an offset claim, which methodology section 1.1 forbids.",
-      "note": "One Mature Reference Tree (MRT). Unified at 21 kg in methodology 2.0.0; 1.x used 22 kg. Defined, cited and bounded in 2.4.0. 21 kg CO2e equals 21 kg CO2 because CO2 has a GWP of exactly 1, so this denominator and the CO2e numerator are in the same unit. The value sits BELOW the central tendency on purpose: Tree-Time divides by it, so a lower denominator yields more tree-minutes and overstates the disclosed impact, which is the conservative direction and the same bias methodology section 2.1 states for using TDP as an upper bound. Commercial tree-planting and carbon-offset vendors publish figures in this range and are NOT cited: a seller's estimate of what its product absorbs is not an independent measurement."
+      "note": "One Mature Reference Tree (MRT). Unified at 21 kg in methodology 2.0.0; 1.x used 22 kg. Defined, cited and bounded in 2.4.0. 21 kg CO2e equals 21 kg CO2 because CO2 has a GWP of exactly 1, so this denominator and the CO2e numerator are in the same unit. The value sits just below the cited public figures on purpose: Tree-Time divides by it, so a lower denominator yields more tree-minutes and overstates the disclosed impact, which is the conservative direction and the same bias methodology section 2.1 states for using TDP as an upper bound. Commercial tree-planting and carbon-offset vendors publish figures in this range and are NOT cited: a seller's estimate of what its product absorbs is not an independent measurement."
     },
     "minutesPerYear": {
       "value": 525600,
@@ -44,7 +44,7 @@
       "methodologySection": "3, Table 3",
       "appliesTo": "compute paths (sections 2.1, 2.2, 2.3) when region is unknown",
       "provenance": "cited",
-      "citation": "IEA World Energy Outlook 2023"
+      "citation": "Ember, Global Electricity Review 2023 (2022 data)"
     }
   },
   "responseSurface": {
@@ -71,7 +71,7 @@
         "whPer1kOut": 0.48,
         "pue": 1,
         "confidence": "vendor-published",
-        "citation": "Google (Aug 2025): median Gemini Apps text prompt = 0.24 Wh, 0.03 gCO2e (arxiv.org/abs/2508.15734, \"Measuring the environmental impact of delivering AI\"); split assumption: median exchange ~1000 in + 250 out tokens, output 4x input per token."
+        "citation": "Google (Aug 2025): median Gemini Apps text prompt = 0.24 Wh, 0.03 gCO2e market-based (arxiv.org/abs/2508.15734, \"Measuring the environmental impact of delivering AI\"); split assumption: median exchange ~1000 in + 250 out tokens, output 4x input per token."
       },
       {
         "matchPrefixes": [
@@ -85,7 +85,7 @@
         "whPer1kOut": 0.68,
         "pue": 1,
         "confidence": "vendor-published",
-        "citation": "OpenAI / S. Altman blog \"The Gentle Singularity\" (Jun 2025): average ChatGPT query ~0.34 Wh (blog-grade figure, no methodology published); split assumption: median exchange ~1000 in + 250 out tokens, output 4x input per token."
+        "citation": "OpenAI / S. Altman blog \"The Gentle Singularity\" (Jun 2025): average ChatGPT query ~0.34 Wh (blog-grade figure, no methodology published; OpenAI's Dec 2026 study gives a median of 0.33 Wh and a mean of 2.9 Wh); split assumption: median exchange ~1000 in + 250 out tokens, output 4x input per token."
       },
       {
         "matchPrefixes": [
@@ -95,7 +95,7 @@
         "whPer1kOut": 0.58,
         "pue": 1.2,
         "confidence": "class-estimated",
-        "citation": "No Anthropic-published per-query figure as of 2026-01. Class estimate: midpoint of the two published frontier figures (0.24 Wh Google, 0.34 Wh OpenAI) = 0.29 Wh/prompt; split assumption: median exchange ~1000 in + 250 out tokens, output 4x input per token; PUE 1.2 (hyperscaler class)."
+        "citation": "No Anthropic-published per-query figure as of 2027-01. Class estimate: midpoint of the two published frontier figures (0.24 Wh Google, 0.34 Wh OpenAI) = 0.29 Wh/prompt; split assumption: median exchange ~1000 in + 250 out tokens, output 4x input per token; PUE 1.2, which counts overhead twice because both published figures include it, so this reads up to 20 percent high."
       },
       {
         "matchPrefixes": [
@@ -191,21 +191,21 @@
           "label": "Google TPU v4 (per chip)",
           "description": "Google TPU v4 (per chip)",
           "powerW": 170,
-          "source": "Google Cloud 2023"
+          "source": "Google Cloud 2023, measured mean (not a TDP)"
         },
         {
           "id": "Google TPU v5e",
           "label": "Google TPU v5e (per chip)",
           "description": "Google TPU v5e (per chip)",
           "powerW": 200,
-          "source": "Google Cloud 2024"
+          "source": "Class estimate; Google publishes no figure"
         }
       ]
     },
     "flop": {
       "methodologySection": "2.2",
       "joulesPerTflop": 0.35,
-      "note": "Representative for FP16/BF16 on A100/H100 class hardware."
+      "note": "Best case, not typical: matches the NVIDIA H100 SXM at 700 W over its peak FP16 rate with sparsity (1979 TFLOPS). Without sparsity about 0.71; A100 SXM about 1.28. Reads low."
     },
     "tokenProxy": {
       "methodologySection": "2.3, Table 2",
@@ -232,78 +232,78 @@
     "gridByRegion": {
       "methodologySection": "3, Table 3",
       "unit": "gCO2e/kWh",
-      "basis": "2023 market average",
+      "basis": "mixed data years; see each source. Checked 2027-01-01.",
       "defaultRegion": "global_average",
       "entries": [
         {
           "region": "global_average",
           "gCO2ePerKWh": 436,
-          "source": "IEA World Energy Outlook 2023"
+          "source": "Ember, Global Electricity Review 2023 (2022 data)"
         },
         {
           "region": "US",
           "gCO2ePerKWh": 386,
-          "source": "EPA eGRID 2023"
+          "source": "EPA eGRID2021 (2021 data, CO2 only)"
         },
         {
           "region": "EU27",
           "gCO2ePerKWh": 276,
-          "source": "EEA 2023"
+          "source": "Not confirmed; listed as EEA 2023"
         },
         {
           "region": "UK",
           "gCO2ePerKWh": 233,
-          "source": "DESNZ 2023"
+          "source": "UK Government conversion factors 2020 (2018 data)"
         },
         {
           "region": "France",
           "gCO2ePerKWh": 85,
-          "source": "RTE 2023"
+          "source": "Not confirmed; listed as RTE 2023, which gives 32"
         },
         {
           "region": "Germany",
           "gCO2ePerKWh": 385,
-          "source": "UBA 2023"
+          "source": "UBA, 2023 data (386 as published in 2025)"
         },
         {
           "region": "Poland",
           "gCO2ePerKWh": 746,
-          "source": "KOBiZE 2023"
+          "source": "Not confirmed; listed as KOBiZE 2023, which gives 597"
         },
         {
           "region": "China",
           "gCO2ePerKWh": 530,
-          "source": "IEA 2023"
+          "source": "Ember, Global Electricity Review 2023 (2022 data)"
         },
         {
           "region": "India",
           "gCO2ePerKWh": 713,
-          "source": "CEA 2023"
+          "source": "Ember, Global Electricity Review 2024 (2023 data)"
         },
         {
           "region": "Japan",
           "gCO2ePerKWh": 463,
-          "source": "IEA 2023"
+          "source": "Japan electric power industry, via METI (fiscal 2018 data)"
         },
         {
           "region": "Canada",
           "gCO2ePerKWh": 130,
-          "source": "CER 2023"
+          "source": "Not confirmed; listed as CER 2023"
         },
         {
           "region": "Australia",
           "gCO2ePerKWh": 590,
-          "source": "DISER 2023"
+          "source": "Not confirmed; listed as DISER 2023"
         },
         {
           "region": "Sweden",
           "gCO2ePerKWh": 45,
-          "source": "Swedish Energy Agency 2023"
+          "source": "Not confirmed; listed as Swedish Energy Agency 2023"
         },
         {
           "region": "Norway",
           "gCO2ePerKWh": 29,
-          "source": "NVE 2023"
+          "source": "Not confirmed; listed as NVE 2023"
         }
       ]
     }

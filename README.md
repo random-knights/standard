@@ -97,15 +97,14 @@ AiEDs surfaces:
 
 - **`/spec`** - the JSON Schema (`aieds.schema.json`) + methodology (`methodology.md`) + conformance examples.
 - **`/lib`** - the reference library (TypeScript/Node): **tokens + model in; energy-first disclosure out** (energy modeled from per-model coefficients, carbon derived from energy), byte-mirroring the Rand0m AI app so app and standard agree to the number.
-- **`/mcp`** - a keyless MCP server (TypeScript/Node) exposing three tools: `aieds_estimate`, `aieds_factors`, `aieds_disclose`.
+- **`/mcp`** - a keyless MCP server (TypeScript/Node) exposing four tools: `aieds_receipt`, `aieds_estimate`, `aieds_factors`, `aieds_disclose`.
 
-> **CURRENT VERSION: methodology 2.2.0 (MCP server 2.0.1). Versions 1.x are
-> SUPERSEDED and MUST NOT be implemented.** 1.x specified a flat 0.30 gCO2e per
-> 1k tokens for every model and derived energy backward from carbon. Both are
-> wrong. If you are new here, implement 2.2.0; do not pick up 1.0.0 because it
-> sounds like the stable base. 2.1.0 is clarifying and 2.2.0 is additive, and
-> neither changes an existing number, so 2.0.0 and 2.1.0 records remain valid.
-> See `spec/methodology.md`.
+> **CURRENT VERSION: methodology 2.5.1. Versions 1.x are SUPERSEDED and MUST
+> NOT be implemented.** 1.x specified a flat 0.30 gCO2e per 1k tokens for every
+> model and derived energy backward from carbon. Both are wrong. If you are new
+> here, implement 2.5.1; do not pick up 1.0.0 because it sounds like the stable
+> base. No release since 2.0.0 has changed an existing number, so every 2.x
+> record remains valid. See `spec/methodology.md`.
 
 **Metric hierarchy** (methodology section 1.1): Level 1 modeled scientific estimates (energy, CO2e) -> Level 2 operational metrics (tokens, cost, latency) -> Level 3 human equivalencies (Tree-Time, phone charges, ...; educational only, never offsets).
 
@@ -258,8 +257,8 @@ const d = disclosureFromResponse({
 
 ### Validating a record today
 
-The schema is `spec/aieds.schema.json`, JSON Schema draft 2020-12, methodology
-2.2.0. The schema file itself changed in neither 2.1.0 nor 2.2.0.
+The schema is `spec/aieds.schema.json`, JSON Schema draft 2020-12, for
+methodology 2.5.1.
 
 Its `$id` is `https://standard.rand0m.ai/aieds/v2/aieds.schema.json`. That
 identifier is published and stays as it is for every v2 schema; the next
@@ -302,11 +301,11 @@ ENERGY figure was arrived at, and defaults to `low` for any token-proxy method.
 They are different ladders and neither implies the other, which is why they are
 separate fields rather than one widened one.
 
-Methodology 2.2.0 states the provenance ladder as `measured`,
+Methodology 2.5.1 states the provenance ladder as `measured`,
 `vendor-published`, `class-estimated`, `synthetic`, `unknown`, strongest first.
 The schema enum still carries only the first three and the last: `synthetic` is
 normative prose from 2.1.0 onward and a proposed addition to a FUTURE schema
-revision, which methodology 2.2.0 did not make, so a machine-validated record
+revision, which has not been made, so a machine-validated record
 cannot stamp it yet. A producer with a generated input
 stamps the nearest rung the schema carries and says in prose that the input was
 generated.
@@ -326,11 +325,11 @@ node mcp/dist/index.js
 
 ### What AiEDs is
 
-Energy and carbon transparency for AI is fragmented: model cards use ad-hoc fields, EU AI Act compliance requires documented energy figures, and agent frameworks have no standard way to surface per-session footprint.
+Energy and carbon transparency for AI is fragmented: model cards use ad-hoc fields, the EU AI Act asks providers of general-purpose AI models to document known or estimated energy consumption (Annex XI), and agent frameworks have no standard way to surface per-session footprint.
 
 AiEDs provides:
 
-1. **A schema** (`aieds.schema.json`, JSON Schema draft 2020-12) that is field-compatible with Hugging Face `co2_eq_emissions` and the EU AI Act model-documentation form - so a single disclosure is legible to both.
+1. **A schema** (`aieds.schema.json`, JSON Schema draft 2020-12) whose fields map to Hugging Face `co2_eq_emissions` and can support the energy entry in EU AI Act model documentation (methodology section 7).
 2. **A methodology** (`methodology.md`) with versioned factor tables (hardware TDP, grid intensity, token proxies) and a governance rule: no silent drift (owner-ratified changes, CHANGELOG).
 3. **An MCP server** that any agent can wire in to get `aieds_estimate` / `aieds_factors` / `aieds_disclose` over stdio - keyless, deterministic, zero network calls.
 
@@ -352,7 +351,7 @@ AiEDs provides:
 
 <\div>
   
-- **A sourced citation per coefficient** (the honesty contract: a number without provenance does not belong in the table). Gemini cites Google Aug 2025 (arXiv:2508.15734); GPT cites the OpenAI Jun 2025 blog figure; Claude states plainly it is a class estimate (no Anthropic figure as of 2026-01); an unlisted model returns the frontier-class fallback labeled `unknown` rather than a confident guess.
+- **A sourced citation per coefficient** (the honesty contract: a number without provenance does not belong in the table). Gemini cites Google Aug 2025 (arXiv:2508.15734); GPT cites the OpenAI Jun 2025 blog figure; Claude states plainly it is a class estimate (no Anthropic figure as of 2027-01); an unlisted model returns the frontier-class fallback labeled `unknown` rather than a confident guess.
 
 Concretely: the same 412-in / 890-out exchange that 1.x would have blurred into one flat number now discloses `0.47664 Wh` energy-first with a `vendor-published` tier and a citation for Gemini, versus `0.691128 Wh` labeled `unknown` for a model not in the table - the reader can see both the number and how much to trust it.
 
@@ -481,7 +480,7 @@ AiEDs is specified in an owner-ratified architecture decision record. The key de
 | Surface              | Path                         | License    | Description                                                                                                                                                  |
 | -------------------- | ---------------------------- | ---------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------ |
 | Schema               | `spec/aieds.schema.json`     | Apache 2.0 | JSON Schema 2020-12 for one disclosure                                                                                                                       |
-| Methodology          | `spec/methodology.md`        | CC BY 4.0  | 2.2.0: energy-first path + per-model coefficients + factor tables + the provenance ladder + two-term measured device coefficients                            |
+| Methodology          | `spec/methodology.md`        | CC BY 4.0  | 2.5.1: energy-first path + per-model coefficients + factor tables + the provenance ladder + measured device coefficients + water                              |
 | Coefficient tables   | `spec/v2/aieds-factors.json` | CC BY 4.0  | The published factor data every surface reads                                                                                                                |
 | Measurements         | `spec/measurements/`         | CC BY 4.0  | Measurement harnesses (their code is Apache 2.0), method documents and raw power samples. EVIDENCE, not coefficients: nothing here is in a factor table unless a factor table cites it. |
 | Examples             | `spec/examples/`             | CC BY 4.0  | 4 valid disclosures, 3 superseded-1.x records the schema must reject, and a conformance script                                                               |
@@ -497,7 +496,7 @@ AiEDs is specified in an owner-ratified architecture decision record. The key de
 ### Shipped (this repo)
 
 - [x] `aieds.schema.json` (JSON Schema draft 2020-12)
-- [x] `methodology.md` 2.2.0 (energy-first; per-model coefficients + the provenance ladder + two-term measured device coefficients + citations) with factor tables + governance
+- [x] `methodology.md` 2.5.1 (energy-first; per-model coefficients + the provenance ladder + two-term measured device coefficients + citations) with factor tables + governance
 - [x] 7 conformance examples (4 valid, 3 superseded-1.x rejection cases) + validate script
 - [x] MCP server 2.0.0: `aieds_estimate`, `aieds_factors`, `aieds_disclose`
 - [x] Reference library 2.1.0: energy-first, byte-mirrors the app, emits provenance + confidence
@@ -530,7 +529,7 @@ energy first, so a citation without a version does not say which numbers were
 used.
 
 > Random Knights, LLC (2026). AiEDs - AI Energy Disclosure Standard,
-> version 2.2.0. CC BY 4.0. https://standard.randomknights.ai
+> version 2.5.1. CC BY 4.0. https://standard.randomknights.ai
 
 E+ 1.2.1 is ratified (1.2.0, 2026-09-22; 1.2.1 renames the standard and moves
 no rule). Cite the version you implemented:

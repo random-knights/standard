@@ -5,13 +5,12 @@ inference, taken 2026-09-14. Everything needed to repeat it is in this
 directory: the harness, the config that drove it, every raw power sample, every
 per-run record, and the summary computed from them.
 
-> **NO COEFFICIENT IS PUBLISHED FROM THIS MEASUREMENT YET.** Nothing here is in
-> `spec/v2/aieds-factors.json` and nothing here changes `spec/methodology.md`.
-> The measurement succeeded; one of its four candidate coefficients failed the
-> publishability test, and the reason is a real property of the hardware rather
-> than a defect in the run. See "Results" and "Why no coefficient was
-> published". This directory is EVIDENCE, and evidence is worth committing on
-> its own.
+> **THIS MEASUREMENT IS NOW PUBLISHED IN THE STANDARD.** Methodology 2.2.0
+> (2026-09-15) published the two decode fits as Table 4, and 2.3.0 (2026-09-19)
+> published prefill by prompt length as Table 4b. Both are in
+> `spec/v2/aieds-factors.json`. The text below was written before that, on the
+> day of the run, and is kept as the record: where it says no coefficient was
+> published, it describes 2026-09-14. (Note updated 2027-01-01.)
 
 ## THE SCOPE FENCE, first, because it is the most important line here
 
@@ -352,7 +351,7 @@ And by completion cap:
 | Server time in neither phase, median | 34.54 ms | 193.22 ms |
 | Raw sample rows | 20,809 | 27,875 |
 
-## Why no coefficient was published
+## Why no coefficient was published (as of 2026-09-14)
 
 The measurement is sound. The `llama3.2:1b` PREFILL figure is not publishable,
 and the reason is visible in the tier split above.
