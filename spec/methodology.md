@@ -8,7 +8,7 @@
 > remain valid: 2.1.0 is clarifying, 2.2.0, 2.3.0, 2.4.0 and 2.5.0 are additive,
 > and 2.5.1 corrects a label; none changes an existing number.
 
-> **License:** CC BY 4.0 rand0m.ai - [Creative Commons Attribution 4.0 International](https://creativecommons.org/licenses/by/4.0/)
+> **License:** CC BY 4.0 Random Knights, LLC - [Creative Commons Attribution 4.0 International](https://creativecommons.org/licenses/by/4.0/)
 
 **Version:** 2.5.1 (AiEDs methodology semver - distinct from repo/MCP server versions)
 **Status:** Ratified
@@ -21,6 +21,7 @@
 |---------|------------|---------|
 | Proposed | 2026-11-27 | **AMENDS THE 2026-10-26 PROPOSAL; STILL PENDING OWNER RATIFICATION; NO VERSION BUMP UNTIL RATIFIED.** Owner decision 2026-11-27: section 2.7 no longer waits for a sourced cache-read energy coefficient. No provider published one as of 2026-11-27, so it moves from the open items to future work. The short receipt still counts cache reads as free, labeled as an understatement floor, and when a provider publishes a figure it still enters through section 6. The other open items in section 2.7 stay open. NUMBERS: nothing moves. Every coefficient, constant, table, schema field and ratified record is unchanged, and records, logs and synced receipts keep the section 2.4.1 count. |
 | Proposed | 2026-10-26 | **PROPOSED, PENDING OWNER RATIFICATION; NO VERSION BUMP UNTIL RATIFIED.** Proposed version 2.6.0. New section 2.7, THE SHORT RECEIPT: three scope lines (this response, this session, the user's account), each with energy, carbon, water and Tree-Time; comparisons from the account total only, with the section 2.5 constants; one plain basis line. On the short receipt cache-read tokens count as free and plain input, cache-creation and output tokens are charged at the profile coefficients with PUE: an understatement floor, labeled as one, opposite the section 2.4.1 ceiling. No discount coefficient is introduced; a sourced cache-read coefficient is still needed before ratification. One significant figure with a tilde, unit steps, thousands separators. The account total is kept on the user's machine, one hashed entry per session, never sent. NUMBERS: nothing moves. Every coefficient, constant, table, schema field and ratified record is unchanged, and records, logs and synced receipts keep the section 2.4.1 count. |
+| 2.5.1 erratum | 2027-01-01 | **ERRATUM: sources and citations. No rule change, no number change, no version bump; every 2.x record remains valid.** Sources were checked again on 2026-12-31 and 2027-01-01. TABLE 3: the heading said 2023, but the rows come from different years; each row now names the source and data year it matches, or says it is not confirmed. TABLE 1: the 400 W default is the A100 SXM rating, not the A100 PCIe (300 W); the TPU v4 figure is Google's measured mean, not a TDP; Google publishes no power figure for TPU v5e. SECTION 2.2: 0.35 J per TFLOP matches the H100 SXM's best case, so it is a lower bound, not a typical value. TABLE 2: no benchmark was ever named, so the rows are labeled class estimates. SECTION 2.5.1: the 21 kg value was not found in McPherson et al. (2016), the source it cited; it now cites the two public bodies that publish a figure beside it, and the 10 to 40 kg range is withdrawn as a cited range because the only source found for it is a tree-planting company, which that section rules out. SECTION 2.4: Google's 0.03 g is market-based; the two published prompt figures already include data center overhead, so the 1.2 PUE on `claude` counts it twice; OpenAI's December 2026 report is noted beside the 2025 blog figure. SECTION 7: the EU AI Act's energy item is Annex XI, not Article 13; the Hugging Face field mapping and the GHG Protocol scopes are corrected. SECTION 1.1: section 2.4 is energy-first, not carbon-first. The license line names Random Knights, LLC. |
 | 2.5.1   | 2026-11-19 | **PATCH (correction). No number changes; 2.0.0 through 2.5.0 records remain valid.** Owner decision 2026-11-05: the label for the default grid water figure is "US avg", not "US average". WHAT CHANGED: `gridBasisDefaultLabel` and the grid water note in `aieds-factors.json`, section 2.6.5, W10 and V7 now say "US avg". INPUT: a requested region of "US avg" is read as the US average, the same as "US average", "US" or no region, so it does not set `requestedRegion`. WHAT DID NOT CHANGE: every coefficient, Table 5, the water defaults and range, the schema shape and every other rule. The 2.5.0 row below keeps the label 2.5.0 shipped with. |
 | 2.5.0   | 2026-10-18 | **MINOR (additive). No existing number changes; 2.0.0 through 2.4.0 records remain valid.** WORKING LABEL: the owner assigns the final number at publish. WHAT CHANGED: new section 2.6, WATER, and Table 5. A disclosure MAY carry a modeled water figure: `waterL = energyKWh x (siteWUE + gridWaterIntensity)`, consumption basis, inference only, always a low to high range, confidence `low` by rule. Defaults 0.36 L/kWh on site plus 4.52 L/kWh at the power plant (4.88 L/kWh; range 1.77 to 11.3), from LBNL-2001637 (Shehabi et al. 2024), the US average, labeled "US average" wherever it stands in for a region. NEW COPY: the third required sentence, "Water is a modeled estimate.", beside the two existing ones, plus a banned-word list for water copy and conformance rules W1 to W11. NEW COMPARISON: the teaspoon (5 mL), an educational comparison. SCHEMA: new optional top-level `water` block; records without it stay valid. WHAT DID NOT CHANGE: every coefficient, both grid intensities, Tables 1 to 4b, the equivalency constants, the provenance and confidence ladders, and the response-surface path. OUT OF SCOPE: training water, embodied water, scarcity weighting, market-based water. |
 | 2.4.0   | 2026-09-24 | **MINOR (additive). No existing number changes; 2.0.0 through 2.3.0 records remain valid.** WHAT CHANGED: new section 2.5.1, THE MATURE REFERENCE TREE, which defines the reference object behind Tree-Time, publishes its literature range, names its primary citation, and states the bias in its choice. THE NUMBER: `matureReferenceTreeCo2eGramsPerYear` stays at 21 000. Every coefficient, both grid intensities, Tables 2, 4 and 4b and every other constant are byte-identical to 2.3.0. WHY IT WAS NEEDED: the MRT drives the standard's most public figure and was its least defensible entry. It carried no `citation` field at all, although `citation` is a convention used nine times elsewhere in `aieds-factors.json`; it published a bare scalar for a quantity that varies about 4x; its conservative bias was real but unwritten, so a deliberate choice read as an arbitrary one; and "Mature Reference Tree" was never defined, so it could not be reconciled with any primary source, including one that agrees with it. WHAT 2.5.1 SETTLES: the reference object is one mature tree in steady-state growth, NOT mortality-discounted and NOT averaged over juvenile years; the published range is 10 to 40 kg CO2/year with a central tendency near 25, published to show the pin's width, NOT to let an implementation choose within it; 21 is below that center on purpose, because a lower denominator yields more tree-minutes and overstating disclosed impact is the correct direction, the same bias section 2.1 states for TDP; the units are consistent because CO2 has a GWP of exactly 1. NON-COMPARABILITY: the EPA calculator's 0.060 metric tons CO2 per urban tree PLANTED per year is about 3x the MRT and is a different object (10-year horizon, 59 percent survival discount, 11/89 coniferous/deciduous weighting). The two MUST NOT be substituted, and Tree-Time MUST NOT be presented as a number of trees to plant, which would be the offset claim section 1.1 forbids. CITATION: McPherson, van Doorn and Peper (2016), PSW-GTR-253, USDA Forest Service, as surfaced by the EPA Greenhouse Gas Equivalencies Calculator. Commercial tree-planting and offset vendors publish figures in the same range and are explicitly ruled out as sources: a seller's estimate of what its product absorbs is not an independent measurement. WHAT DID NOT CHANGE: the provenance ladder (the MRT stays `class-estimated`; a citation does not promote a class representative), the confidence ladder, the response-surface path, the schema, every measured device table, and the other four equivalency constants. |
@@ -79,7 +80,7 @@ derived from (never a substitute for) the level above:
 
 | Level | Class | Metrics | Nature |
 |-------|-------|---------|--------|
-| 1 | **Modeled scientific estimates** | `energyKWh`/`energyWh`, `gCO2e`, `water` (2.6, optional) | The disclosure's substance. Modeled via sections 2 to 3 (forward) or section 2.4 (carbon-first). |
+| 1 | **Modeled scientific estimates** | `energyKWh`/`energyWh`, `gCO2e`, `water` (2.6, optional) | The disclosure's substance. Modeled via sections 2 to 3; section 2.4 covers hosted responses, energy first. |
 | 2 | **Operational metrics** | tokens in/out, cost, latency | Facts of the run, passed through untransformed. |
 | 3 | **Human equivalencies** | Tree-Time, phone charges, LED-bulb hours, laptop minutes, driving meters | Educational comparisons ONLY (section 2.5). Never compliance figures, never offset/restoration claims. |
 
@@ -98,7 +99,7 @@ estimate."* (section 2.6.8).
 energyKWh = gpuSeconds x powerW / 3_600_000
 ```
 
-`powerW` is the accelerator TDP from **Table 1** (section 4). TDP is an upper bound; actual draw at sustained inference is typically 60 to 95% of TDP. Using TDP yields a conservative (slightly high) estimate, which is the correct bias for environmental disclosure.
+`powerW` is the accelerator TDP from **Table 1** (section 4). TDP is an upper bound; actual draw at sustained inference is typically 60 to 95% of TDP (a working assumption; no source is cited for it). Using TDP yields a conservative (slightly high) estimate, which is the correct bias for environmental disclosure. The two TPU rows are not TDP figures; see the note under Table 1.
 
 **Confidence:** `med` when hardware is in Table 1; `low` when hardware is unknown (default 400 W applied).
 
@@ -109,7 +110,7 @@ joules   = (flops / 1 x 10^12) x J_per_TFLOP
 energyKWh = joules / 3_600_000
 ```
 
-`J_per_TFLOP = 0.35` is representative for FP16/BF16 on A100/H100-class hardware. Derived from published benchmarks. **Confidence: `low`.**
+`J_per_TFLOP = 0.35` is a best case, not a typical value. It matches the NVIDIA H100 SXM at its full 700 W divided by its peak FP16 rate of 1,979 TFLOPS, which NVIDIA states with sparsity. Without sparsity the same chip needs about 0.71 J per TFLOP at peak, and an A100 SXM (400 W, 312 TFLOPS) about 1.28. Real workloads run below peak, so this path reads LOW, unlike section 2.1. Prefer section 2.1 when GPU-seconds are known. **Confidence: `low`.**
 
 ### 2.3 Token Proxy Path (fallback)
 
@@ -274,7 +275,8 @@ unresolved prefill rows were built from.
 
 Cloud chat/agent responses carry token counts. Energy comes from a per-model
 coefficient table (output tokens cost 4x input per token: decode is
-sequential, prefill is parallel; provider pricing ratios run 3-5x):
+sequential, prefill is parallel; the 4x is a project assumption, and no
+provider has published the energy ratio):
 
 ```
 energyWh  = inTok/1000 x whPer1kIn[model] + outTok/1000 x whPer1kOut[model]
@@ -294,10 +296,26 @@ contract - a number without provenance does not belong in the table):
 
 Reference coefficients (mirrors `rk_ai ai_impact.dart`, citations there):
 gemini 0.12/0.48 Wh per 1k in/out, PUE 1.0, vendor-published (Google Aug
-2025, arXiv:2508.15734: 0.24 Wh median prompt); gpt/o* 0.17/0.68, PUE 1.0,
+2025, arXiv:2508.15734: 0.24 Wh median prompt, overhead included); gpt/o* 0.17/0.68, PUE 1.0,
 vendor-published (OpenAI blog Jun 2025: ~0.34 Wh avg query, blog-grade);
 claude 0.145/0.58, PUE 1.2, class-estimated (no Anthropic figure as of
-2026-01); grok + unmatched: the class fallback, labeled unknown.
+2027-01); grok + unmatched: the class fallback, labeled unknown.
+
+Three notes on these figures (2027-01-01 erratum; no coefficient moves):
+
+- **OpenAI published a measured study on 2026-12-09** (*Inference Water and
+  Energy Use*, <https://cdn.openai.com/pdf/inference-energy-and-water-use.pdf>):
+  for July 2026 ChatGPT and Codex queries, a median of 0.33 Wh and a mean of
+  2.9 Wh, data center overhead and idle machines included. The gpt row still
+  rests on the 2025 blog figure of 0.34 Wh. That sits beside the new median and
+  far below the new mean, so read the row as a typical short query and not as
+  an average over all use.
+- **The 1.2 PUE on `claude` and the fallback counts overhead twice.** Both
+  published prompt figures already include data center overhead. The result
+  reads up to 20 percent high, which is the conservative direction.
+- **Google's 0.03 g of carbon is market-based**, after the clean power Google
+  buys. AiEDs applies a location-style grid figure of 429 to the same 0.24 Wh
+  and reports about 0.10 g.
 
 Disclosures and usage rows are stamped `aiedsImpactModelVersion` (currently
 `v2`); aggregates MUST NOT blend rows across impact-model versions.
@@ -384,23 +402,27 @@ broadleaf or coniferous tree in **steady-state growth**, sequestering on its
 own account. It is NOT discounted for mortality, NOT averaged over juvenile
 years, and NOT a planting-program unit.
 
+**What it is not.** It is a chosen comparison unit, not a finding from one
+study. No study is cited as giving exactly 21 kg.
+
 **Value.** 21 kg CO2e/year, equal to 21 kg CO2: carbon dioxide has a global
 warming potential of exactly 1, so the numerator (true CO2e, derived from a
 grid intensity that includes CH4 and N2O) and this denominator (CO2 only, the
 sole gas a tree fixes) are in the same unit. There is no unit conversion here
 and there must not be one.
 
-**Published range.** Sequestration for a single tree varies by roughly 4x with
-species, age, soil, light and climate. The literature range is **10 to 40 kg
-CO2/year** with a central tendency near 25. AiEDs pins one scalar rather than
-a distribution because Tree-Time is a **comparison unit**: if the MRT moved,
-every historical disclosure's Tree-Time would silently change meaning. The
-range is published so a reader can see the pin's width, not so an
-implementation can choose within it. **Implementations MUST use 21 000.**
+**Range.** What a single tree takes up varies widely with species, age, soil,
+light and climate. 2.4.0 gave 10 to 40 kg CO2/year with a center near 25 and
+called it the literature range. That is withdrawn as a cited range: the only
+source found for it is a tree-planting company's page, which this section rules
+out below. The numbers stay in `aieds-factors.json`, labeled unsourced, until a
+sourced range replaces them. AiEDs pins one scalar because Tree-Time is a
+**comparison unit**: if the MRT moved, every historical disclosure's Tree-Time
+would silently change meaning. **Implementations MUST use 21 000.**
 
-**Why 21 and not 25.** Tree-Time is `carbon_g / MRT x 525 600`, so a LOWER
-denominator yields MORE tree-minutes and every disclosure reads worse. 21 sits
-below the central tendency deliberately. This is the same conservative bias
+**Why 21.** Tree-Time is `carbon_g / MRT x 525 600`, so a LOWER denominator
+yields MORE tree-minutes and every disclosure reads worse. 21 sits just below
+the two public figures cited below, deliberately. This is the same conservative bias
 section 2.1 states for using TDP as an upper bound: where a modeled figure
 must be chosen, AiEDs chooses the one that overstates the disclosed impact,
 because understating it is the failure mode that matters.
@@ -420,10 +442,19 @@ substitute one for the other, and a disclosure MUST NOT present Tree-Time as a
 number of trees to plant. That would be an offset claim, which section 1.1
 forbids.
 
-**Citation.** McPherson, E. G.; van Doorn, N. S.; Peper, P. J. (2016). *Urban
-tree database and allometric equations.* Gen. Tech. Rep. PSW-GTR-253. U.S.
-Department of Agriculture, Forest Service, Pacific Southwest Research Station,
-as surfaced by the EPA Greenhouse Gas Equivalencies Calculator.
+**Citation.** Two public bodies publish a figure just above 21 kg for a mature
+tree. Both are general-public statements, and neither shows a method:
+
+- European Commission, 3 Billion Trees: a mature tree can absorb "over 22 kg of
+  CO2 per year on average".
+  <https://environment.ec.europa.eu/news/mapmytree-new-data-tool-count-planted-trees-europe-2021-12-09_en>
+- U.S. Department of Agriculture (2015), *The Power of One Tree - The Very Air
+  We Breathe*: "more than 48 pounds" a year, which is 21.8 kg, credited there
+  to the Arbor Day Foundation. <https://www.usda.gov/node/18791>
+
+2.4.0 cited McPherson, van Doorn and Peper (2016), *Urban tree database and
+allometric equations*, PSW-GTR-253. That was wrong: it is the source behind
+EPA's per-tree-planted figure above, and 21 kg was not found in it.
 <https://www.epa.gov/energy/greenhouse-gases-equivalencies-calculator-calculations-and-references>
 
 Commercial tree-planting and carbon-offset vendors publish figures in this
@@ -733,7 +764,7 @@ one meter, "less than 1 m".
 gCO2e = energyKWh x gCO2ePerKWh
 ```
 
-`gCO2ePerKWh` is the grid carbon intensity for the declared region from **Table 3** (section 4). Use the grid that served the inference or device workload. When unknown, use `global_average` (436 gCO2e/kWh, IEA 2023).
+`gCO2ePerKWh` is the grid carbon intensity for the declared region from **Table 3** (section 4). Use the grid that served the inference or device workload. When unknown, use `global_average` (436 gCO2e/kWh, Ember, 2022 data).
 
 ---
 
@@ -752,10 +783,15 @@ gCO2e = energyKWh x gCO2ePerKWh
 | NVIDIA RTX 3090 | 350 | NVIDIA datasheet 2020 |
 | NVIDIA L40S | 350 | NVIDIA datasheet 2023 |
 | NVIDIA A40 | 300 | NVIDIA datasheet 2020 |
-| Google TPU v4 (per chip) | 170 | Google Cloud 2023 |
-| Google TPU v5e (per chip) | 200 | Google Cloud 2024 |
+| Google TPU v4 (per chip) | 170 | Google Cloud 2023, measured mean (not a TDP) |
+| Google TPU v5e (per chip) | 200 | Class estimate; Google publishes no figure |
 
-Default (unknown hardware): **400 W** (approximate A100 PCIe).
+Default (unknown hardware): **400 W** (the A100 SXM rating).
+
+The TPU rows are not ratings. Google gives no TDP for TPU v4: 170 W is the mean
+it measured in production, and 192 W is the highest it saw (Jouppi et al. 2023,
+arXiv:2304.01433; Google Cloud TPU v4 documentation). So the TPU v4 row is not
+an upper bound. Google's TPU v5e documentation gives no power figure at all.
 
 ### Table 2 - Token Energy Proxy (Wh per million tokens)
 
@@ -765,26 +801,34 @@ Default (unknown hardware): **400 W** (approximate A100 PCIe).
 | medium | 7B to 70B | 500 |
 | large | > 70B | 2 000 |
 
-Derived from published A100/H100 inference benchmarks. These are rough order-of-magnitude figures; provide `gpuSeconds + hardware` for higher confidence.
+Class estimates by Random Knights. Earlier text said they came from published A100/H100 benchmarks, but none was ever named. These are rough order-of-magnitude figures; provide `gpuSeconds + hardware` for higher confidence.
 
-### Table 3 - Grid Carbon Intensity (gCO2e / kWh, 2023 market average)
+### Table 3 - Grid Carbon Intensity (gCO2e / kWh, mixed data years)
 
 | Region | gCO2e/kWh | Source |
 |--------|-----------|--------|
-| global_average | 436 | IEA World Energy Outlook 2023 |
-| US | 386 | EPA eGRID 2023 |
-| EU27 | 276 | EEA 2023 |
-| UK | 233 | DESNZ 2023 |
-| France | 85 | RTE 2023 |
-| Germany | 385 | UBA 2023 |
-| Poland | 746 | KOBiZE 2023 |
-| China | 530 | IEA 2023 |
-| India | 713 | CEA 2023 |
-| Japan | 463 | IEA 2023 |
-| Canada | 130 | CER 2023 |
-| Australia | 590 | DISER 2023 |
-| Sweden | 45 | Swedish Energy Agency 2023 |
-| Norway | 29 | NVE 2023 |
+| global_average | 436 | Ember, Global Electricity Review 2023 (2022 data) |
+| US | 386 | EPA eGRID2021 (2021 data, CO2 only) |
+| EU27 | 276 | Not confirmed; listed as EEA 2023 |
+| UK | 233 | UK Government conversion factors 2020 (2018 data) |
+| France | 85 | Not confirmed; listed as RTE 2023, which gives 32 |
+| Germany | 385 | UBA, 2023 data (386 as published in 2025) |
+| Poland | 746 | Not confirmed; listed as KOBiZE 2023, which gives 597 |
+| China | 530 | Ember, Global Electricity Review 2023 (2022 data) |
+| India | 713 | Ember, Global Electricity Review 2024 (2023 data) |
+| Japan | 463 | Japan electric power industry, via METI (fiscal 2018 data) |
+| Canada | 130 | Not confirmed; listed as CER 2023 |
+| Australia | 590 | Not confirmed; listed as DISER 2023 |
+| Sweden | 45 | Not confirmed; listed as Swedish Energy Agency 2023 |
+| Norway | 29 | Not confirmed; listed as NVE 2023 |
+
+The rows do not share one year or one method. Sources were checked again
+on 2026-12-31 and 2027-01-01: a row names the source and data year its value
+matches, and "not confirmed" means the value could not be matched to the
+publisher it was listed under. The US row counts CO2 only; with methane and nitrous oxide the same
+eGRID edition gives 389. Newer figures exist for most rows. Replacing a value
+is a methodology change (section 6), so none moves here. Treat this table as
+approximate, and use the grid operator's own figure when you have it.
 
 ### Table 4 - Measured Device Coefficients (two-term, section 2.3.1)
 
@@ -969,9 +1013,9 @@ Factor tables and methodology changes are **owner-ratified** (mirrors ADR 0008 /
 
 AiEDs disclosures are designed to interoperate with:
 
-- **Hugging Face `co2_eq_emissions`** - the `gCO2e` field maps directly to HF's `co2_eq_emissions` (unit: grams). `source` maps to `training_type`/`framework`. `scope` maps to HF's `training_type` field where applicable.
-- **EU AI Act model documentation** - the `energyKWh` and `gCO2e` fields satisfy the Act's Art. 13(3)(b)(iv) energy-consumption disclosure requirement. `confidence` and `methodologyVersion` support the transparency and accuracy obligations.
-- **ISO 14064-1 / GHG Protocol** - `scope` maps to Scope 2 (grid electricity) for inference and device disclosures. Training may include Scope 1 where on-site generation is used.
+- **Hugging Face `co2_eq_emissions`** - the `gCO2e` field maps to HF's `co2_eq_emissions.emissions` (unit: grams). `source` maps to HF's `source`, `compute.hardware` to `hardware_used`, and the grid region to `geographical_location`. HF's `training_type` takes "pre-training" or "fine-tuning", so it applies only when `scope` is `training`; HF's block describes training, not inference.
+- **EU AI Act model documentation** - Regulation (EU) 2024/1689 asks providers of general-purpose AI models to document the "known or estimated energy consumption of the model" (Article 53(1)(a) and Annex XI, Section 1, point 2(e)). `energyKWh`, with `confidence` and `methodologyVersion`, can support that entry. The Act does not ask for carbon there, and an AiEDs record alone does not show compliance. Earlier text cited Article 13, which does not mention energy.
+- **ISO 14064-1 / GHG Protocol** - it depends on who reports. Electricity bought and used by the organization that runs the hardware is its Scope 2. Scope 2 covers only energy the reporting company itself consumes, so a customer of a hosted model counts that use in Scope 3. On-site generation is Scope 1 for the operator. ISO 14064-1:2018 uses six categories rather than scopes; imported energy is Category 2.
 
 ---
 

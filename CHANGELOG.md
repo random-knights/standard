@@ -18,6 +18,20 @@ the commit history. Numbers in parentheses are pull requests.
 
 ## [Unreleased]
 
+### Fixed
+
+- AiEDs 2.5.1 erratum (2027-01-01): sources were checked again and the wrong
+  ones corrected. Table 3 now names the source and data year each grid
+  value matches, or says it is not confirmed; the 400 W default is the A100
+  SXM; the TPU rows are marked as not ratings; 0.35 J per TFLOP is marked as a
+  best case; the Mature Reference Tree cites public figures beside its value;
+  the EU AI Act reference is Annex XI, not Article 13; the Hugging Face and GHG
+  Protocol mappings are corrected. No rule or number changes and no version
+  bump, as with the 2.3.0 erratum. The full list is in `spec/methodology.md`.
+- README: the current methodology is 2.5.1 (it said 2.2.0) and the MCP server
+  has four tools. The laptop measurement record says its results are published.
+  The AiEDs and E+ license lines name Random Knights, LLC.
+
 ### Added
 
 - `aieds plug`: measured wall power from a Shelly Gen2+ smart plug (for
